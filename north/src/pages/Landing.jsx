@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import Sparkles from "../components/Sparkles";
+import BackgroundPaths from "../components/BackgroundPaths";
+import Marquee from "../components/Marquee";
 import ScheduleTemplateDownload from "../components/ScheduleTemplateDownload";
 import { scholarships } from "../lib/scholarships";
 import { openSearch } from "../lib/ai/searchEvents";
@@ -29,9 +32,14 @@ const steps = [
   },
 ];
 
+const marqueeTop = ["PLAN", "PURSUE", "PRESENT", "PREPARE"];
+const marqueeBottom = ["COURSES", "SCHEDULE", "AP CLASSES", "GPA", "SCHOLARSHIPS", "RESUME MAKER", "TEST PREP", "COMPASS"];
+
 // The 10 biggest awards spin in the 3D ring.
 const ringScholarships = [...scholarships].sort((a, b) => b.value - a.value).slice(0, 10);
 
+const reduceMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** Fade sections in as they scroll into view. */
 function useReveal() {
@@ -57,13 +65,42 @@ function useReveal() {
   }, []);
 }
 
-/** Calm layout: tracked sections render in their settled (final) state. */
-function useSettled(refs) {
+/**
+ * Writes a 0→1 scroll progress for each tracked element into its --p
+ * variable (0 = just entering the bottom of the screen, 1 = centered).
+ */
+function useScrollProgress(refs) {
   useEffect(() => {
-    refs.forEach((ref) => {
-      ref.current?.style.setProperty("--p", "1");
-      ref.current?.style.setProperty("--c", "0");
-    });
+    const nodes = refs.map((ref) => ref.current).filter(Boolean);
+    if (reduceMotion()) {
+      nodes.forEach((node) => node.style.setProperty("--p", "1"));
+      return undefined;
+    }
+
+    let frame = 0;
+    const update = () => {
+      const vh = window.innerHeight;
+      nodes.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.75)));
+        node.style.setProperty("--p", progress.toFixed(3));
+        node.style.setProperty("--c", ((center - vh / 2) / vh).toFixed(3));
+      });
+      frame = 0;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [refs]);
 }
 
@@ -76,16 +113,26 @@ function Landing() {
   const [trackedRefs] = useState(() => [pillarsRef, compassRef, ringRef]);
 
   useReveal();
-  useSettled(trackedRefs);
+  useScrollProgress(trackedRefs);
 
+  // Hero leans with the mouse: compass, glow and title move at different depths.
+  const onHeroMove = (event) => {
+    if (reduceMotion() || !heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    heroRef.current.style.setProperty("--hx", x.toFixed(3));
+    heroRef.current.style.setProperty("--hy", y.toFixed(3));
+  };
 
   return (
     <div className="app">
       <Navbar />
 
       {/* HERO */}
-      <section className="hero" ref={heroRef}>
+      <section className="hero" ref={heroRef} onPointerMove={onHeroMove}>
         <div className="hero-grid" aria-hidden="true" />
+        <Sparkles />
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-beam" aria-hidden="true" />
 
@@ -153,6 +200,11 @@ function Landing() {
         </div>
       </section>
 
+      {/* KINETIC MARQUEE */}
+      <section className="marquee-band" aria-label="What North covers">
+        <Marquee items={marqueeTop} />
+        <Marquee items={marqueeBottom} reverse outline />
+      </section>
 
       {/* INTRO */}
       <section className="intro reveal" id="mission">
@@ -185,17 +237,17 @@ function Landing() {
           </p>
         </div>
         <div className="ai-band-cards">
-          <Link to="/ask" className="ai-card">
+          <Link to="/ask" className="ai-card spot">
             <strong>Ask North</strong>
             <span>“What should I do this summer if I didn't get into a program?”</span>
             <em>Answers with sources →</em>
           </Link>
-          <button type="button" className="ai-card" onClick={openSearch}>
+          <button type="button" className="ai-card spot" onClick={openSearch}>
             <strong>Search everything</strong>
             <span>Press ⌘K or / anywhere. Finds the right section by meaning.</span>
             <em>Open search →</em>
           </button>
-          <Link to="/how-it-works" className="ai-card">
+          <Link to="/how-it-works" className="ai-card spot">
             <strong>How it works</strong>
             <span>Embeddings, BM25, rank fusion and RAG, with a live playground.</span>
             <em>Under the hood →</em>
@@ -432,6 +484,7 @@ function Landing() {
 
       {/* FINAL CTA */}
       <section className="home-cta reveal">
+        <BackgroundPaths />
         <div className="cta-orbs" aria-hidden="true">
           <span />
           <span />

@@ -17,6 +17,8 @@ import MyNorth from "./pages/MyNorth";
 import HowItWorks from "./pages/HowItWorks";
 import AskNorth from "./pages/AskNorth";
 import InstallBar from "./components/InstallBar";
+import CursorField from "./components/CursorField";
+import MotionLayer from "./components/MotionLayer";
 import CommandPalette from "./components/CommandPalette";
 import HeadingFocus from "./components/HeadingFocus";
 
@@ -42,7 +44,7 @@ function SignalButton() {
   );
 }
 
-/** Each page fades in when you navigate to it. */
+/** Each page fades and rises in when you navigate to it. */
 function PageTransition({ children }) {
   const { pathname } = useLocation();
   return (
@@ -57,6 +59,8 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <InstallBar />
+      <MotionLayer />
+      <CursorField />
       <CommandPalette />
       <HeadingFocus />
       <PageTransition>
