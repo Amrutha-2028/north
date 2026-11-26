@@ -9,9 +9,12 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test:e2e": "node tests/run-e2e.js",
-    "test:e2e:ui": "node tests/run-e2e.js --ui"
+    "test:e2e:ui": "node tests/run-e2e.js --ui",
+    "knowledge": "node scripts/build-knowledge.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@huggingface/transformers": "4.3.2",
     "@supabase/supabase-js": "^2.117.2",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.2.8",

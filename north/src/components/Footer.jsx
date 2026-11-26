@@ -33,6 +33,8 @@ function Footer() {
         <div className="footer-column">
           <h4>North</h4>
           <Link to="/scholarships">Scholarships</Link>
+          <Link to="/ask">Ask North</Link>
+          <Link to="/how-it-works">How the AI works</Link>
           <Link to="/submit-info">Send a signal</Link>
         </div>
 

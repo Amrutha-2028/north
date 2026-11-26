@@ -4,8 +4,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { KEYS, useProfile, usePersistentState } from "../lib/storage";
 import { computeGpa, createGpaState } from "../lib/gpa";
+import PolishButton from "../components/PolishButton";
 import "./ResumeMaker.css";
-import Marquee from "../components/Marquee";
 
 const makeEntry = () => ({
   id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -357,9 +357,6 @@ export default function ResumeMaker() {
           )}
           {filledNote && !showExample && <p className="rm-example-note">{filledNote}</p>}
         </header>
-        <div className="page-strip">
-          <Marquee items={["EDUCATION", "SKILLS", "EXPERIENCE", "LEADERSHIP", "SERVICE", "AWARDS"]} outline small />
-        </div>
 
         <div className="rm-workspace">
           <div className="rm-editor">
@@ -519,6 +516,11 @@ export default function ResumeMaker() {
                         placeholder={"Describe what you did.\nUse a new line for each accomplishment."}
                       />
                     </label>
+                    <PolishButton
+                      entry={entry}
+                      section={section.title}
+                      onApply={(bullets) => updateEntry(section.id, entry.id, "details", bullets.join("\n"))}
+                    />
                   </div>
                 ))}
 

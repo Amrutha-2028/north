@@ -1702,3 +1702,72 @@
     transform: translateY(calc(var(--q) * 80px));
   }
 }
+
+/* ---------- NORTH AI band (landing) ---------- */
+.ai-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px 48px;
+  align-items: center;
+  width: min(var(--max), 100% - var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 24px 0 72px;
+}
+
+.ai-band-copy h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(28px, 3.8vw, 42px);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.ai-band-copy p:not(.section-label) {
+  max-width: 48ch;
+  color: var(--text-2);
+}
+
+.ai-band-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-card {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.ai-card:hover {
+  border-color: var(--accent-line);
+  background: var(--surface);
+}
+
+.ai-card strong {
+  font-size: 16px;
+}
+
+.ai-card span {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.ai-card em {
+  color: var(--accent-text);
+  font-size: 13px;
+  font-style: normal;
+}
+
+@media (max-width: 860px) {
+  .ai-band {
+    grid-template-columns: 1fr;
+  }
+}

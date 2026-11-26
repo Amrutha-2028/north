@@ -1,0 +1,74 @@
+.polish {
+  margin-top: 8px;
+}
+
+.polish-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.polish-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.polish-error {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.polish-result {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--bg-raised);
+  font-size: 14px;
+}
+
+.polish-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.polish-result ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.polish-result li {
+  margin-bottom: 4px;
+}
+
+.polish-tips,
+.polish-note {
+  margin: 0 0 8px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.polish-note {
+  color: var(--muted);
+}
+
+.polish-actions {
+  display: flex;
+  gap: 8px;
+}

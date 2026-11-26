@@ -14,6 +14,11 @@ function SubmitInfo() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!supabase) {
+            setError("The feedback form isn't connected on this copy of North.");
+            return;
+        }
+
         setSubmitting(true);
         setError("");
 

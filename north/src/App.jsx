@@ -14,8 +14,11 @@ import Opportunities from "./pages/Opportunities";
 import ResumeMaker from "./pages/ResumeMaker";
 import Scholarships from "./pages/Scholarships";
 import MyNorth from "./pages/MyNorth";
-import CursorField from "./components/CursorField";
-import MotionLayer from "./components/MotionLayer";
+import HowItWorks from "./pages/HowItWorks";
+import AskNorth from "./pages/AskNorth";
+import InstallBar from "./components/InstallBar";
+import CommandPalette from "./components/CommandPalette";
+import HeadingFocus from "./components/HeadingFocus";
 
 import "./App.css";
 
@@ -29,7 +32,7 @@ function ScrollToTop() {
 
 function SignalButton() {
   const { pathname } = useLocation();
-  if (pathname === "/submit-info" || pathname === "/compass") return null;
+  if (["/submit-info", "/compass", "/ask"].includes(pathname)) return null;
 
   return (
     <Link to="/submit-info" className="north-signal" aria-label="Send a signal: share feedback">
@@ -39,7 +42,7 @@ function SignalButton() {
   );
 }
 
-/** Each page fades and rises in when you navigate to it. */
+/** Each page fades in when you navigate to it. */
 function PageTransition({ children }) {
   const { pathname } = useLocation();
   return (
@@ -53,8 +56,9 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <MotionLayer />
-      <CursorField />
+      <InstallBar />
+      <CommandPalette />
+      <HeadingFocus />
       <PageTransition>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -70,6 +74,8 @@ function App() {
         <Route path="/opportunities" element={<Opportunities />} />
         <Route path="/resume-maker" element={<ResumeMaker />} />
         <Route path="/scholarships" element={<Scholarships />} />
+        <Route path="/ask" element={<AskNorth />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
       </Routes>
       </PageTransition>
       <SignalButton />

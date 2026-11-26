@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PageHeader from "../components/PageHeader";
 import { KEYS, useProfile, usePersistentState } from "../lib/storage";
+import { scoreChunks, useRetrieverStatus, warmModel } from "../lib/ai/retriever";
 import {
   AMOUNT_BUCKETS,
   BASIS_LABELS,
@@ -145,6 +146,27 @@ function Scholarships() {
 
   const trackedCount = Object.values(tracked).filter((item) => item?.status).length;
 
+  // "Best fit": on-device embedding similarity between the student's interests
+  // and each scholarship's description.
+  const interestText = [profile.intendedMajor, profile.interests].filter(Boolean).join(". ");
+  const model = useRetrieverStatus().model;
+  const [fit, setFit] = useState({ text: "", scores: null });
+  useEffect(() => {
+    if (sort !== "fit" || !interestText) return undefined;
+    warmModel();
+    if (model !== "ready") return undefined;
+    let cancelled = false;
+    scoreChunks(`Student interested in ${interestText}`, (chunk) => chunk.kind === "scholarship")
+      .then((rows) => {
+        if (!cancelled) setFit({ text: interestText, scores: Object.fromEntries(rows.map((r) => [r.chunk.ref, r.score])) });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [sort, interestText, model]);
+  const fitScores = sort === "fit" && fit.text === interestText ? fit.scores : null;
+
   const { visible, hiddenCount } = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = scholarships.filter(
@@ -163,6 +185,9 @@ function Scholarships() {
     }
 
     list = [...list].sort((a, b) => {
+      if (sort === "fit" && fitScores) {
+        return (fitScores[b.id] ?? -1) - (fitScores[a.id] ?? -1);
+      }
       if (sort === "deadline") {
         const am = monthsUntil(a);
         const bm = monthsUntil(b);
@@ -172,7 +197,7 @@ function Scholarships() {
     });
 
     return { visible: list, hiddenCount: hidden };
-  }, [query, matchOnly, hasProfileFilters, profile, sort, tab]);
+  }, [query, matchOnly, hasProfileFilters, profile, sort, tab, fitScores]);
 
   const groups = groupScholarships(tab, visible, profile, tracked).filter(
     (group) => group.items.length > 0
@@ -193,7 +218,6 @@ function Scholarships() {
 
       <PageHeader
         glyph="$"
-        marquee={["FULL RIDES", "MERIT", "NEED-BASED", "STATE AWARDS", "SENIORS", "NO CITIZENSHIP REQUIRED"]}
         number="FUND YOUR FUTURE"
         title={<>Scholarships worth your <em>time</em></>}
         subtitle="Sort them by amount, merit, location, grade and citizenship. Save the ones you want and track them from here to your inbox."
@@ -239,6 +263,7 @@ function Scholarships() {
               <select value={sort} onChange={(e) => setSort(e.target.value)}>
                 <option value="amount">Biggest first</option>
                 <option value="deadline">Next deadline</option>
+                {interestText && <option value="fit">Best fit for my interests (AI)</option>}
               </select>
             </label>
 
@@ -261,7 +286,13 @@ function Scholarships() {
         </div>
 
         <div className="sch-meta" role="tabpanel">
-          <p>{TAB_INTROS[tab]}</p>
+          <p>
+            {sort === "fit"
+              ? fitScores
+                ? `Ranked by how closely each scholarship's description matches "${interestText}", using the on-device AI model.`
+                : "Loading the on-device AI model to rank by fit…"
+              : TAB_INTROS[tab]}
+          </p>
           <p className="sch-meta-right">
             {visible.length} shown
             {hiddenCount > 0 && (

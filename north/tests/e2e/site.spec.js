@@ -4,7 +4,7 @@ const routes = [
   "/", "/courses", "/schedule", "/ap-classes", "/gpa",
   "/goals", "/compass", "/submit-info",
   "/test-prep", "/opportunities", "/resume-maker",
-  "/scholarships", "/me",
+  "/scholarships", "/me", "/ask", "/how-it-works",
 ];
 
 // North saves data on the device, so clear it between clicks to keep each
@@ -43,6 +43,14 @@ const existingGoal = {
 };
 
 async function mockBackend(page) {
+  // AI: never call the real model or download the embedding model in tests.
+  await page.route(/huggingface\.co|hf\.co/, (route) => route.abort());
+  await page.route("**/api/ask", (route) =>
+    route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "not_configured" }) })
+  );
+  await page.route("**/api/polish", (route) =>
+    route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "not_configured" }) })
+  );
   await page.route("**/auth/v1/**", (route) => {
     const isUserRequest = new URL(route.request().url()).pathname.endsWith("/user");
     return route.fulfill({

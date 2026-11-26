@@ -2,9 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useProfile } from "../lib/storage";
 import { navGroups } from "../lib/nav";
+import { openSearch } from "../lib/ai/searchEvents";
 import "./Navbar.css";
 
-const directLinks = [{ to: "/scholarships", label: "Scholarships" }];
+const directLinks = [
+  { to: "/scholarships", label: "Scholarships" },
+  { to: "/ask", label: "Ask North" },
+];
 
 function Navbar() {
   const location = useLocation();
@@ -108,6 +112,11 @@ function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <button type="button" className="nav-search" onClick={() => { closeAll(); openSearch(); }} aria-label="Search North (Ctrl+K)">
+            <span aria-hidden="true">⌕</span>
+            <span className="nav-search-label">Search</span>
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
           <Link
             to="/me"
             className={`nav-me${isActive("/me") ? " active" : ""}`}
@@ -158,6 +167,18 @@ function Navbar() {
               ))}
             </div>
           ))}
+
+          <div className="nav-sheet-group">
+            <p>AI</p>
+            <Link to="/ask" onClick={closeAll}>
+              Ask North
+              <span>Questions answered from North's guides</span>
+            </Link>
+            <Link to="/how-it-works" onClick={closeAll}>
+              How North's AI works
+              <span>Embeddings, hybrid search and RAG, explained</span>
+            </Link>
+          </div>
 
           <div className="nav-sheet-group">
             <p>Money</p>

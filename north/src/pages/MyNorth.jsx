@@ -22,7 +22,6 @@ import {
 import { getConstellationProgress } from "../lib/constellationRewards";
 import { useInstall } from "../lib/install";
 import "./MyNorth.css";
-import Marquee from "../components/Marquee";
 
 const CITIZENSHIP_OPTIONS = [
   { value: "", label: "Prefer not to say" },
@@ -153,9 +152,6 @@ function MyNorth() {
             </button>
           </div>
         </header>
-        <div className="page-strip">
-          <Marquee items={["PROFILE", "GPA", "SCHOLARSHIPS", "RESUME", "GOALS", "FOCUS"]} outline small />
-        </div>
 
         <div className="me-grid">
           {/* PROFILE */}
@@ -432,11 +428,9 @@ function MyNorth() {
               <p>
                 {install.installed
                   ? "You're running North from your home screen. It works offline too."
-                  : install.isIOS
-                    ? "In Safari, tap Share, then Add to Home Screen. North opens full-screen and works offline."
-                    : install.canPrompt
-                      ? "Install North to open it from your home screen or dock. It works offline."
-                      : "Use your browser menu's Install or Add to Home Screen option to open North like an app."}
+                  : install.canPrompt
+                    ? "Install North to open it from your home screen or dock. It works offline."
+                    : `${install.help} North then opens in its own window and works offline.`}
               </p>
             </div>
           </section>

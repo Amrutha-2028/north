@@ -26,6 +26,9 @@ High school planning advice is spread across counselor handouts, college website
 | **Resume Maker** | `/resume-maker` | Build a student resume from your activities, skills and programs. Saves as you type and can fill itself from your profile. |
 | **My North** | `/me` | Your dashboard: profile, GPA by year, saved scholarships, resume, goals and focus stars. Back up or restore all your data as a file. |
 | **Scholarships** | `/scholarships` | 30 researched scholarships organized by amount, merit vs. need, location, seniors-only and citizenship requirements. Match them to your profile and track each one from saved to won. |
+| **Ask North** | `/ask` | An AI advisor that answers from North's own guides, with numbered sources that open the exact section. Can optionally use your profile, GPA, goals and activities. |
+| **Search** | `⌘K` / `Ctrl+K` / `/` | Hybrid search across every guide: instant keyword results, plus meaning-based results from an embedding model running on your device. |
+| **How the AI works** | `/how-it-works` | The technical write-up: chunking, BM25, embeddings, int8 quantization, rank fusion, MMR and RAG, with live index stats and a retrieval playground. |
 | **Send a signal** | `/submit-info` | A feedback form. Suggest resources or report problems. |
 
 <p>
@@ -33,11 +36,35 @@ High school planning advice is spread across counselor handouts, college website
   <img src="docs/gpa.webp" alt="GPA calculator" width="49%" />
 </p>
 
+## Install it as an app
+
+A bar at the top of every page offers North as an app. In Chrome, Edge and Android it's one click (**Install app**). Safari, iOS and others get the exact steps (Share → Add to Home Screen, or File → Add to Dock). The installed app opens in its own window with no address bar or website link, has a dock/home-screen icon, and works offline.
+
+## How the AI works
+
+North uses two models:
+
+1. **On-device embeddings.** `scripts/build-knowledge.mjs` crawls every page of the production build in headless Chromium, splits the text at headings into ~140-word overlapping chunks, adds one document per scholarship, and embeds everything with `all-MiniLM-L6-v2`. The 384-d vectors are quantized to int8 (4× smaller, ~0.1% cosine error) and shipped as `public/ai/vectors.bin`. In the browser, the same model runs in a Web Worker (Transformers.js + ONNX/WebAssembly) to embed the query. Results from BM25 keyword search and cosine similarity are merged with Reciprocal Rank Fusion.
+2. **Claude for answers (RAG).** Ask North picks 6 diverse chunks with Maximal Marginal Relevance and sends only their ids to `api/ask.js`, which looks up the text, wraps it as numbered sources and streams Claude's answer back as NDJSON with `[n]` citations. `api/polish.js` rewrites resume entries using structured (JSON schema) output.
+
+Without an API key, Ask North still works: it builds an extractive answer on-device from the sentences closest in meaning to the question. The full explanation is on the `/how-it-works` page.
+
+| File | What it does |
+| --- | --- |
+| `src/lib/ai/text.js` | Tokenizer, stopwords, light stemmer, snippets |
+| `src/lib/ai/bm25.js` | BM25 inverted index with heading boost and prefix expansion |
+| `src/lib/ai/vectors.js` | int8 quantization, cosine, RRF, MMR |
+| `src/lib/ai/retriever.js` | Loads the index, runs the worker, hybrid search |
+| `src/lib/ai/embed.worker.js` | Runs the embedding model off the main thread |
+| `api/ask.js`, `api/polish.js` | Vercel functions that call Claude |
+
 ## Tech stack
 
 - [React 19](https://react.dev/) + [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/) for client-side routing
 - Plain CSS, one stylesheet per page, built on shared design tokens in `src/index.css` (Geist + Geist Mono)
+- [Transformers.js](https://huggingface.co/docs/transformers.js) runs the `all-MiniLM-L6-v2` embedding model in the browser
+- [Claude](https://www.anthropic.com/claude) (via the Anthropic SDK in Vercel functions) writes Ask North answers and resume bullets
 - [Supabase](https://supabase.com/) stores feedback form submissions
 - Everything a student enters (profile, GPA, resume, goals, test scores, saved scholarships, constellation progress) is saved in `localStorage` through `src/lib/storage.js`, so no account is needed
 - Installable as an app (web manifest + service worker) and usable offline
@@ -52,11 +79,13 @@ You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+.
 git clone https://github.com/Amrutha-2028/north.git
 cd north/north
 npm install
-cp .env.example .env.local   # then add your Supabase URL and publishable key
+cp .env.example .env.local   # then add your keys (all optional)
 npm run dev
 ```
 
 Then open http://localhost:5173.
+
+Every key is optional. Without `ANTHROPIC_API_KEY`, Ask North gives on-device answers and resume polish is off. Add the key to `.env.local` for local dev (the Vite dev server runs the `api/` functions) and to Vercel → Project → Settings → Environment Variables for production. `NORTH_AI_MODEL` and `NORTH_AI_EFFORT` optionally override the model and effort.
 
 Every page except the feedback form works without Supabase. If you want the form to work too, create a Supabase project with a `submissions` table that has these columns: `type`, `title`, `message` and `email` (nullable). Enable Row Level Security, and add a policy that allows anonymous `insert`.
 
@@ -70,7 +99,8 @@ Run these from the `north/` directory:
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
-| `npm run test:e2e` | Run the Playwright browser suite (Supabase is mocked) |
+| `npm run test:e2e` | Run the Playwright browser suite (Supabase, the AI API and the model download are mocked) |
+| `npm run knowledge` | Rebuild the AI index (`public/ai/`) after changing page content. Run `npm run build` first. |
 
 See [`north/tests/e2e/README.md`](north/tests/e2e/README.md) for test setup.
 
@@ -78,11 +108,13 @@ See [`north/tests/e2e/README.md`](north/tests/e2e/README.md) for test setup.
 
 ```
 north/
-├── public/            # logo, ambient music, planet videos, schedule template
+├── api/               # Vercel functions: ask (RAG answers), polish (resume), status
+├── scripts/           # build-knowledge.mjs: crawl, chunk and embed the site
+├── public/            # logo, app icons, AI index (ai/), music, planet videos
 ├── src/
 │   ├── pages/         # one component + stylesheet per route
 │   ├── components/    # Navbar, Footer, FocusTimer, ConstellationCollection, ...
-│   ├── lib/           # Supabase client, constellation reward logic
+│   ├── lib/           # storage, GPA, scholarships; lib/ai: search + RAG client
 │   ├── App.jsx        # routes
 │   └── main.jsx
 └── tests/e2e/         # Playwright tests
@@ -97,6 +129,7 @@ Ideas we're working toward (see [`north/thingstoadd.txt`](north/thingstoadd.txt)
 - Personalized weekly roadmaps
 - A "coming up this month" feed of competitions, internships and scholarships
 - Calendar integration
+- Personalized weekly roadmaps generated by Ask North
 - Compass as a journey through forest, mountains, city and finally space
 
 ## Contributing
