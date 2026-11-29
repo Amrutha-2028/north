@@ -61,13 +61,17 @@ export default function FocusTimer({
   const activeTrack =
     musicTracks.find((track) => track.id === selectedMusic) ?? musicTracks[0];
 
+  // Three scenes:
+  //  planet        the whole planet, large, as the backdrop (no orbit, stars or moons)
+  //  north         the planet inside North's orbit ring, which fills as you focus
+  //  constellation just the constellation sky
   const backgroundSrc =
-    backgroundMode === "planet" ? planetVideo : constellationVideo;
+    backgroundMode === "north" ? planetVideo : backgroundMode === "constellation" ? constellationVideo : null;
 
   // Play the selected space background.
   useEffect(() => {
     const video = backgroundVideoRef.current;
-    if (!video) return;
+    if (!video || !backgroundSrc) return;
 
     video.playbackRate = 0.65;
 
@@ -229,42 +233,49 @@ export default function FocusTimer({
     >
       {/* Background: the planet's own footage, softened, or the constellation sky */}
       <div className="focus-background" aria-hidden="true">
-        <video
-          ref={backgroundVideoRef}
-          key={backgroundSrc}
-          className="focus-background-video"
-          src={backgroundSrc}
-          poster={backgroundMode === "planet" ? planetPoster : constellationPoster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
+        {backgroundSrc ? (
+          <video
+            ref={backgroundVideoRef}
+            key={backgroundSrc}
+            className="focus-background-video"
+            src={backgroundSrc}
+            poster={backgroundMode === "north" ? planetPoster : constellationPoster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        ) : (
+          <div className={`focus-backdrop-planet${ringed ? " is-ringed" : ""}`}>
+            {planetImage && <img src={planetImage} alt="" />}
+            {planetThumb && (
+              <video src={planetThumb} poster={planetImage} autoPlay muted loop playsInline preload="auto" />
+            )}
+          </div>
+        )}
         <div className="focus-background-tint" />
       </div>
 
       <div className="focus-topbar">
         {/* Scene switcher */}
         <div className="focus-scene-menu" role="group" aria-label="Background">
-          <button
-            type="button"
-            className={`focus-scene-option ${backgroundMode === "planet" ? "active" : ""}`}
-            onClick={() => setBackgroundMode("planet")}
-            aria-pressed={backgroundMode === "planet"}
-          >
-            <span className="focus-scene-emoji" aria-hidden="true">🪐</span>
-            <span className="focus-scene-label">Planet</span>
-          </button>
-          <button
-            type="button"
-            className={`focus-scene-option ${backgroundMode === "constellation" ? "active" : ""}`}
-            onClick={() => setBackgroundMode("constellation")}
-            aria-pressed={backgroundMode === "constellation"}
-          >
-            <span className="focus-scene-emoji" aria-hidden="true">✨</span>
-            <span className="focus-scene-label">Constellation</span>
-          </button>
+          {[
+            { id: "planet", emoji: "🪐", label: "Planet" },
+            { id: "north", emoji: "🧭", label: "North" },
+            { id: "constellation", emoji: "✨", label: "Constellation" },
+          ].map((scene) => (
+            <button
+              key={scene.id}
+              type="button"
+              className={`focus-scene-option ${backgroundMode === scene.id ? "active" : ""}`}
+              onClick={() => setBackgroundMode(scene.id)}
+              aria-pressed={backgroundMode === scene.id}
+            >
+              <span className="focus-scene-emoji" aria-hidden="true">{scene.emoji}</span>
+              <span className="focus-scene-label">{scene.label}</span>
+            </button>
+          ))}
         </div>
 
         <button className="focus-close" onClick={onClose} aria-label="Close focus timer" type="button">
@@ -362,7 +373,8 @@ export default function FocusTimer({
           </p>
         </div>
 
-        {/* The planet, wrapped in an orbit that fills as you focus */}
+        {/* North scene: the planet, wrapped in an orbit that fills as you focus */}
+        {backgroundMode === "north" ? (
         <div className="focus-world" aria-hidden="true">
           <div className="focus-halo" />
           <div className="focus-orbit-spin" />
@@ -414,6 +426,9 @@ export default function FocusTimer({
             </div>
           )}
         </div>
+        ) : (
+          <div className="focus-world-spacer" aria-hidden="true" />
+        )}
       </div>
 
       {/* Music */}

@@ -500,7 +500,11 @@ export default function Compass() {
 
               <div className="orbit-sun" aria-hidden="true">
                 <span className="sun-corona" />
-                <span className="sun-core" />
+                {/* Real Sun footage: SDO/AIA 304 Å, two days of rotation, looped */}
+                <span className="sun-core planet-media is-sun">
+                  <img src="/planets/sun.jpg" alt="" draggable="false" />
+                  <video src="/planets/sun.mp4" poster="/planets/sun.jpg" autoPlay muted loop playsInline preload="auto" />
+                </span>
                 <span className="sun-ring" />
               </div>
 

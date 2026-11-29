@@ -177,9 +177,17 @@ test("compass selection and focus timer controls respond", async ({ page }) => {
   await expect(page.getByText("40", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Focus here/ }).click();
   await expect(page.getByRole("button", { name: /Close focus timer/ })).toBeVisible();
+  // Scenes: whole planet by default, North adds the orbit ring, Constellation is just the sky.
+  await expect(page.getByRole("button", { name: "Planet", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".focus-backdrop-planet")).toBeVisible();
+  await expect(page.locator(".focus-world")).toHaveCount(0);
+  await page.getByRole("button", { name: "North", exact: true }).click();
+  await expect(page.locator(".focus-world")).toBeVisible();
   const constellation = page.getByRole("button", { name: "Constellation" });
   await constellation.click();
   await expect(constellation).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".focus-world")).toHaveCount(0);
+  await expect(page.locator(".focus-backdrop-planet")).toHaveCount(0);
   await page.getByRole("button", { name: "Begin focus" }).click();
   await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
   await page.getByRole("button", { name: "Pause" }).click();

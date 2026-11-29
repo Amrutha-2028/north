@@ -136,6 +136,10 @@ Ideas we're working toward (see [`north/thingstoadd.txt`](north/thingstoadd.txt)
 
 Issues and pull requests are welcome. Fork the repo, create a branch, and run `npm run lint` and `npm run test:e2e` before opening a PR.
 
+## Credits
+
+- The Sun in Compass is real footage from NASA's Solar Dynamics Observatory (AIA 304 Å, May 8–10, 2024), fetched through [Helioviewer](https://helioviewer.org) and looped. Courtesy of NASA/SDO and the AIA science team.
+
 ## License
 
 [MIT](LICENSE)
