@@ -857,3 +857,19 @@
     justify-content: center;
   }
 }
+
+/* ACT Online Simulator link */
+.tp-act-sim {
+  border-color: var(--gold-line);
+  background: var(--gold-soft);
+}
+
+.tp-act-sim .tp-resource-links {
+  margin-top: 12px;
+}
+
+.tp-act-sim .tp-resource-links a {
+  border-color: var(--gold-line);
+  color: var(--gold);
+  font-weight: 600;
+}

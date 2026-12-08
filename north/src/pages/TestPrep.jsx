@@ -450,6 +450,30 @@ export default function TestPrep() {
               college's rules.
             </p>
           </div>
+
+          <div className="tp-info-panel tp-act-sim">
+            <div>
+              <span className="tp-kicker">ACT ONLINE SIMULATOR</span>
+              <h3>Turn any ACT PDF into the real online test.</h3>
+            </div>
+            <div>
+              <p>
+                Drop in a practice ACT booklet (or screenshots) and take it as
+                a timed, online-style test with a highlighter, answer
+                eliminator, line reader and flags. It scores itself when you
+                finish, and your files stay in your browser.
+              </p>
+              <div className="tp-resource-links">
+                <a
+                  href="https://claude.ai/artifact/XiJzNSZyE7tPBiULGgZDXB"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open the ACT simulator <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="tp-section">
