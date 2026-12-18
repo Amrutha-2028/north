@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import JourneyPath from "../components/JourneyPath";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
@@ -45,6 +46,16 @@ function MyNorth() {
   const [dataMessage, setDataMessage] = useState("");
   const fileInput = useRef(null);
   const install = useInstall();
+  const location = useLocation();
+
+  // Links like /me#journey or /me#profile land on that section.
+  useEffect(() => {
+    if (!location.hash) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [location.hash, location.key]);
 
   useEffect(() => {
     const refresh = () => setConstellations(getConstellationProgress());
@@ -157,9 +168,11 @@ function MyNorth() {
           <Marquee items={["PROFILE", "GPA", "SCHOLARSHIPS", "RESUME", "GOALS", "FOCUS"]} outline small />
         </div>
 
+        <JourneyPath />
+
         <div className="me-grid">
           {/* PROFILE */}
-          <section className="me-card me-profile">
+          <section className="me-card me-profile" id="profile">
             <div className="me-card-head">
               <div>
                 <h2>Profile</h2>

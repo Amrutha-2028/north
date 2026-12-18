@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useProfile } from "../lib/storage";
 import { navGroups } from "../lib/nav";
 import { openSearch } from "../lib/ai/searchEvents";
+import { KEYS, useProfile, usePersistentState } from "../lib/storage";
+import { computeStreak } from "../lib/journey";
 import "./Navbar.css";
 
 const directLinks = [
@@ -15,6 +16,8 @@ function Navbar() {
   const [openGroup, setOpenGroup] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profile] = useProfile();
+  const [days] = usePersistentState(KEYS.days, []);
+  const { streak } = computeStreak(days);
   const navRef = useRef(null);
 
   const isActive = (path) =>
@@ -126,6 +129,11 @@ function Navbar() {
               {initial || "✦"}
             </span>
             My North
+            {streak > 0 && (
+              <span className="nav-streak" title={`${streak}-day streak`} aria-label={`${streak}-day streak`}>
+                🔥{streak}
+              </span>
+            )}
           </Link>
 
           <button

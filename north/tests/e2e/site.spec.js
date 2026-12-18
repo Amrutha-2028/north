@@ -230,7 +230,7 @@ test("scholarship tabs group results and saved items reach My North", async ({ p
 
   await page.goto("/me");
   await page.getByLabel("Full name").fill("Sam Rivera");
-  await page.getByLabel("Grade").selectOption("11");
+  await page.locator("#profile").getByLabel("Grade").selectOption("11");
   await expect(page.getByRole("heading", { name: "Hi, Sam." })).toBeVisible();
   await expect(page.locator(".me-list")).toContainText("The Gates Scholarship");
 

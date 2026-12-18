@@ -21,6 +21,8 @@ import CursorField from "./components/CursorField";
 import MotionLayer from "./components/MotionLayer";
 import CommandPalette from "./components/CommandPalette";
 import HeadingFocus from "./components/HeadingFocus";
+import JourneyCelebrations from "./components/JourneyCelebrations";
+import { useTrackVisit } from "./lib/journey";
 
 import "./App.css";
 
@@ -29,6 +31,13 @@ function ScrollToTop() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  return null;
+}
+
+/** Remembers which guides the student has opened (for the journey's Explore quests). */
+function VisitTracker() {
+  const { pathname } = useLocation();
+  useTrackVisit(pathname);
   return null;
 }
 
@@ -63,6 +72,8 @@ function App() {
       <CursorField />
       <CommandPalette />
       <HeadingFocus />
+      <VisitTracker />
+      <JourneyCelebrations />
       <PageTransition>
       <Routes>
         <Route path="/" element={<Home />} />

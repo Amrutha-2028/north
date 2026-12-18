@@ -6,6 +6,7 @@ import ModelStatus from "../components/ModelStatus";
 import { retrieveContext, useRetrieverStatus, warmModel } from "../lib/ai/retriever";
 import { PROFILE_LABELS, buildProfileSummary, extractiveAnswer, streamAnswer } from "../lib/ai/answer";
 import { KEYS, useProfile, usePersistentState } from "../lib/storage";
+import { defaultJourney } from "../lib/journey";
 import { createGpaState } from "../lib/gpa";
 import "./AskNorth.css";
 
@@ -78,6 +79,7 @@ function AskNorth() {
   const [goals] = usePersistentState(KEYS.goals, []);
   const [resume] = usePersistentState(KEYS.resume, null);
   const [personalize, setPersonalize] = usePersistentState("north:ask-personalize", false);
+  const [, setJourney] = usePersistentState(KEYS.journey, defaultJourney);
   const [thread, setThread] = useState([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -112,6 +114,11 @@ function AskNorth() {
     if (!text || busy) return;
     setDraft("");
     setBusy(true);
+    // Counts toward the journey's "Ask North" quest.
+    setJourney((current) => {
+      const base = { ...defaultJourney, ...(current || {}) };
+      return { ...base, asked: (base.asked || 0) + 1 };
+    });
     const id = `${Date.now()}`;
     const history = thread
       .filter((item) => item.answer && !item.error)
