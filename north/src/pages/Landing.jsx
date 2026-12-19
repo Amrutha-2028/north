@@ -1,476 +1,197 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Sparkles from "../components/Sparkles";
-import BackgroundPaths from "../components/BackgroundPaths";
-import Marquee from "../components/Marquee";
+import Icon from "../components/Icon";
 import ScheduleTemplateDownload from "../components/ScheduleTemplateDownload";
 import { scholarships } from "../lib/scholarships";
+import { UNITS } from "../lib/journey";
+import { openSearch } from "../lib/ai/searchEvents";
+import "./Landing.css";
 
-const steps = [
-  {
-    title: "Set up your profile",
-    text: "Add your grade, school, state and what you're interested in. It takes a minute and never leaves your device.",
-    link: { to: "/me", label: "Open My North" },
-  },
-  {
-    title: "Track as you go",
-    text: "Log grades each semester, add every club, award and project to your resume, and keep your goals in order.",
-    link: { to: "/gpa", label: "Start with GPA" },
-  },
-  {
-    title: "Find the money",
-    text: "Filter scholarships by amount, merit, state, grade and citizenship. Save the ones that fit and track each one to submitted.",
-    link: { to: "/scholarships", label: "Browse scholarships" },
-  },
-  {
-    title: "Apply ready",
-    text: "When applications open, your resume, GPA and activity list are already done. Print to PDF and send.",
-    link: { to: "/resume-maker", label: "Open the Resume Maker" },
-  },
+const TOOLS = [
+  { to: "/courses", name: "Courses", text: "Typical classes in each subject, and how to read a college's Common Data Set." },
+  { to: "/schedule", name: "Four-year plan", text: "Build a schedule around graduation requirements and the career you're curious about." },
+  { to: "/ap-classes", name: "AP classes", text: "What each AP covers, when students usually take it, and sample sequences." },
+  { to: "/gpa", name: "GPA calculator", text: "Weighted and unweighted GPA, year by year, with your school's scale." },
+  { to: "/resume-maker", name: "Resume maker", text: "Write it once, keep adding to it, print a clean PDF. AI can tighten your bullets." },
+  { to: "/scholarships", name: "Scholarships", text: `${scholarships.length} awards you can filter by amount, merit, state, grade and citizenship.` },
+  { to: "/test-prep", name: "Test prep", text: "ACT, PSAT and SAT strategy by section, with score calculators." },
+  { to: "/opportunities", name: "Extracurriculars", text: "Internships, research, competitions, cold emails and what to do with your summer." },
+  { to: "/compass", name: "Compass", text: "A focus timer. Every ten minutes of focus lights a star in your sky." },
 ];
 
-const marqueeTop = ["PLAN", "PURSUE", "PRESENT", "PREPARE"];
-const marqueeBottom = ["COURSES", "SCHEDULE", "AP CLASSES", "GPA", "SCHOLARSHIPS", "RESUME MAKER", "TEST PREP", "COMPASS"];
-
-// The 10 biggest awards spin in the 3D ring.
-const ringScholarships = [...scholarships].sort((a, b) => b.value - a.value).slice(0, 10);
-
-const reduceMotion = () =>
-  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-/** Fade sections in as they scroll into view. */
-function useReveal() {
-  useEffect(() => {
-    const items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((item) => item.classList.add("is-visible"));
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
-}
-
-/**
- * Writes a 0→1 scroll progress for each tracked element into its --p
- * variable (0 = just entering the bottom of the screen, 1 = centered).
- */
-function useScrollProgress(refs) {
-  useEffect(() => {
-    const nodes = refs.map((ref) => ref.current).filter(Boolean);
-    if (reduceMotion()) {
-      nodes.forEach((node) => node.style.setProperty("--p", "1"));
-      return undefined;
-    }
-
-    let frame = 0;
-    const update = () => {
-      const vh = window.innerHeight;
-      nodes.forEach((node) => {
-        const rect = node.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.75)));
-        node.style.setProperty("--p", progress.toFixed(3));
-        node.style.setProperty("--c", ((center - vh / 2) / vh).toFixed(3));
-      });
-      frame = 0;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [refs]);
-}
+const FACTS = [
+  ["Cost", "Free"],
+  ["Account", "None. Your data stays on this device."],
+  ["Scholarships", `${scholarships.length}, each linked to its official page`],
+  ["Works offline", "Yes, once installed as an app"],
+];
 
 function Landing() {
-  const [activeStep, setActiveStep] = useState(0);
-  const heroRef = useRef(null);
-  const pillarsRef = useRef(null);
-  const compassRef = useRef(null);
-  const ringRef = useRef(null);
-  const [trackedRefs] = useState(() => [pillarsRef, compassRef, ringRef]);
-
-  useReveal();
-  useScrollProgress(trackedRefs);
-
-  // Hero leans with the mouse: compass, glow and title move at different depths.
-  const onHeroMove = (event) => {
-    if (reduceMotion() || !heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    heroRef.current.style.setProperty("--hx", x.toFixed(3));
-    heroRef.current.style.setProperty("--hy", y.toFixed(3));
-  };
+  const firstQuests = UNITS[0].quests;
 
   return (
-    <div className="app">
+    <div className="app landing">
       <Navbar />
 
-      {/* HERO */}
-      <section className="hero" ref={heroRef} onPointerMove={onHeroMove}>
-        <div className="hero-grid" aria-hidden="true" />
-        <Sparkles />
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="hero-beam" aria-hidden="true" />
-
-        {/* Animated compass */}
-        <div className="hero-compass" aria-hidden="true">
-          <div className="compass-orbit orbit-one" />
-          <div className="compass-orbit orbit-two" />
-          <div className="compass-orbit orbit-three" />
-
-          <div className="hero-compass-ring">
-            <div className="hero-compass-cross horizontal" />
-            <div className="hero-compass-cross vertical" />
-            <div className="hero-compass-needle" />
-            <div className="hero-compass-center" />
+      <main>
+        {/* Hero: what North is, in one sentence, with facts instead of a mockup */}
+        <section className="ln-hero">
+          <p className="ln-label ln-hero-label">North · For grades 9 to 12</p>
+          <h1 className="ln-hero-title">
+            Plan high school
+            <br />
+            <span>in one place.</span>
+          </h1>
+          <div className="ln-hero-main">
+            <p className="ln-lede">
+              Choose courses, track your GPA, build a resume, find scholarships you qualify for, and get answers to the
+              questions in between. North saves everything on your device, so there's nothing to sign up for.
+            </p>
+            <div className="ln-actions">
+              <Link to="/me" className="btn btn-primary btn-lg">
+                Open My North <span className="arrow">→</span>
+              </Link>
+              <button type="button" className="btn btn-lg" onClick={openSearch}>
+                <Icon name="search" /> Search the guides <kbd className="ln-kbd">⌘K</kbd>
+              </button>
+            </div>
           </div>
 
-          <span className="compass-label compass-n">N</span>
-          <span className="compass-label compass-e">E</span>
-          <span className="compass-label compass-s">S</span>
-          <span className="compass-label compass-w">W</span>
-        </div>
+          <dl className="ln-facts">
+            {FACTS.map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-        <div className="hero-content">
-          <p className="hero-eyebrow">YOUR HIGH SCHOOL COMPASS</p>
+        {/* Tools: an index, not a card grid */}
+        <section className="ln-section ln-tools" id="explore" aria-labelledby="ln-tools-title">
+          <div className="ln-section-head">
+            <p className="ln-label">What's in North</p>
+            <h2 id="ln-tools-title">Nine tools that usually live in nine different places.</h2>
+            <p className="ln-muted">
+              Counselor handouts, college websites, Reddit threads and older siblings each hold a piece of the plan. North
+              puts the pieces together.
+            </p>
+          </div>
+          <ol className="ln-index">
+            {TOOLS.map((tool, i) => (
+              <li key={tool.to}>
+                <Link to={tool.to}>
+                  <span className="ln-index-n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="ln-index-name">{tool.name}</span>
+                  <span className="ln-index-text">{tool.text}</span>
+                  <Icon name="arrow-up-right" className="ln-index-go" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <h1 className="small-hero-title">FIND YOUR</h1>
-          <h1 className="hero-title" aria-label="NORTH">
-            <span className="hero-letters" aria-hidden="true">
-              {"NORTH".split("").map((letter, index) => (
-                <span key={letter} style={{ "--i": index }}>
-                  {letter}
+        {/* Journey */}
+        <section className="ln-section ln-split" aria-labelledby="ln-journey-title">
+          <div className="ln-split-copy">
+            <p className="ln-label">My North</p>
+            <h2 id="ln-journey-title">A path that checks itself off.</h2>
+            <p>
+              My North breaks planning into small quests: fill in your profile, log your grades, save three scholarships,
+              submit one. Each quest completes when you actually do it on North, so the path always shows where you are.
+            </p>
+            <p className="ln-muted">
+              Check-ins re-open on a schedule. Your resume asks for an update every 30 days, scholarships every two weeks.
+            </p>
+            <Link to="/me#journey" className="ln-link">
+              See your path <Icon name="arrow-right" />
+            </Link>
+          </div>
+          <ol className="ln-quests" aria-label="The first five quests">
+            {firstQuests.map((quest, i) => (
+              <li key={quest.id}>
+                <span className="ln-quest-icon">
+                  <Icon name={quest.icon} />
                 </span>
-              ))}
-            </span>
-          </h1>
+                <span>
+                  <strong>{quest.title}</strong>
+                  <small>{quest.desc}</small>
+                </span>
+                <span className="ln-quest-xp">{i === 0 ? "Start here" : `+${quest.xp} XP`}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <p className="hero-subtitle">Your path. Your plans. Your direction.</p>
+        {/* Ask North */}
+        <section className="ln-section ln-split ln-split-reverse" aria-labelledby="ln-ask-title">
+          <div className="ln-example" aria-label="Example question and answer">
+            <p className="ln-example-q">
+              <span>You</span>
+              How do I cold email a professor about research?
+            </p>
+            <div className="ln-example-a">
+              <span>North</span>
+              <p>
+                Read their recent work first and name one paper or project that interests you. Ask for ten minutes of
+                advice rather than a position, keep it under 150 words, and follow up once after one to two weeks.
+              </p>
+              <ol>
+                <li>Extracurriculars › Research the person first</li>
+                <li>Extracurriculars › Follow up respectfully</li>
+              </ol>
+            </div>
+          </div>
+          <div className="ln-split-copy">
+            <p className="ln-label">Ask North</p>
+            <h2 id="ln-ask-title">Ask a question, get the page that answers it.</h2>
+            <p>
+              Ask North answers from North's own guides and lists the sections it used, so you can read the source
+              instead of trusting a summary. Search works the same way: type what you mean, not the exact words.
+            </p>
+            <div className="ln-inline-links">
+              <Link to="/ask" className="ln-link">
+                Ask a question <Icon name="arrow-right" />
+              </Link>
+              <Link to="/how-it-works" className="ln-link ln-link-muted">
+                How it works <Icon name="arrow-right" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-          <p className="hero-description">
-            NORTH brings your high school journey into one place.
-            Plan courses, build your schedule, track your progress,
-            explore opportunities, and work toward the future you want.
-          </p>
+        {/* Privacy */}
+        <section className="ln-section ln-privacy" aria-labelledby="ln-privacy-title">
+          <h2 id="ln-privacy-title">Your plans stay yours.</h2>
+          <ul>
+            <li>
+              <strong>Saved on this device.</strong> Your profile, grades and resume never leave your browser unless you
+              export them.
+            </li>
+            <li>
+              <strong>No account.</strong> Nothing to sign up for, nothing to forget a password to.
+            </li>
+            <li>
+              <strong>Back up anytime.</strong> Download everything as one file and restore it on another device.
+            </li>
+          </ul>
+        </section>
 
-          <div className="hero-actions">
+        {/* Close */}
+        <section className="ln-close">
+          <div>
+            <h2>Start with your profile. It takes two minutes.</h2>
+            <p className="ln-muted">Grade, school, state and what you're interested in. Scholarships and quests adjust to it.</p>
+          </div>
+          <div className="ln-actions">
             <Link to="/me" className="btn btn-primary btn-lg">
               Open My North <span className="arrow">→</span>
             </Link>
-            <a href="#explore" className="btn btn-lg secondary-button">
-              Explore North
-            </a>
+            <ScheduleTemplateDownload className="btn btn-lg" />
           </div>
-
-          <Link to="/scholarships" className="hero-badge">
-            <span>New</span>
-            {scholarships.length} scholarships, sorted six ways
-            <span className="arrow" aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="scroll-indicator" aria-hidden="true">
-          <span />
-          Scroll to explore
-          <span />
-        </div>
-      </section>
-
-      {/* KINETIC MARQUEE */}
-      <section className="marquee-band" aria-label="What North covers">
-        <Marquee items={marqueeTop} />
-        <Marquee items={marqueeBottom} reverse outline />
-      </section>
-
-      {/* INTRO */}
-      <section className="intro reveal" id="mission">
-        <div className="intro-content">
-          <p className="section-label">THE NORTH APPROACH</p>
-          <h2>
-            High school is a lot.
-            <br />
-            <span>Your plan <em>shouldn't</em> be.</span>
-          </h2>
-        </div>
-        <p className="intro-text">
-          From choosing the right classes to finding opportunities
-          outside the classroom, there is a lot to keep track of.
-          NORTH brings the pieces together so you can spend less
-          time searching and more time building your path.
-        </p>
-      </section>
-
-      {/* FOUR PILLARS: cards fan out into place as you scroll */}
-      <section className="features reveal" id="explore" ref={pillarsRef}>
-        <div className="pillars-heading">
-          <p className="section-label">FOUR PILLARS</p>
-          <h2>Find your <em>next</em> step.</h2>
-        </div>
-
-        <div className="feature-grid">
-          {[
-            { to: "/schedule", n: "01 / PLAN", title: "Plan", text: "Explore courses and shape a balanced high school schedule around your goals.", icon: "◈" },
-            { to: "/opportunities", n: "02 / PURSUE", title: "Pursue", text: "Find ideas for projects, service, competitions, research, and summer plans.", icon: "✦" },
-            { to: "/resume-maker", n: "03 / PRESENT", title: "Present", text: "Describe your work clearly with a resume that reflects what you actually did.", icon: "✎" },
-            { to: "/test-prep", n: "04 / PREPARE", title: "Prepare", text: "Build study habits and get ready for the tests and classes ahead.", icon: "◎" },
-          ].map((pillar, index) => (
-            <div className="fan-slot" style={{ "--k": index - 1.5 }} key={pillar.to}>
-              <Link to={pillar.to} className="feature-card">
-                <span className="pillar-number">{pillar.n}</span>
-                <span className="pillar-icon" aria-hidden="true">{pillar.icon}</span>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.text}</p>
-                <span className="feature-arrow" aria-hidden="true">&#8599;</span>
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SCHOLARSHIP RING */}
-      <section className="ring-section reveal" ref={ringRef}>
-        <div className="ring-copy">
-          <p className="section-label">FUND YOUR FUTURE</p>
-          <h2>
-            Money for college,
-            <br />
-            <span>sorted <em>six</em> ways.</span>
-          </h2>
-          <p>
-            Full rides, state awards, merit and need-based, seniors only, and
-            awards that don't require citizenship. Save the ones that fit and
-            track each one from saved to won.
-          </p>
-          <Link to="/scholarships" className="btn btn-primary">
-            Browse {scholarships.length} scholarships <span className="arrow">→</span>
-          </Link>
-        </div>
-
-        <div className="ring-stage" aria-label="Featured scholarships">
-          <div className="ring" style={{ "--n": ringScholarships.length }}>
-            {ringScholarships.map((s, index) => (
-              <Link
-                to="/scholarships"
-                className="ring-card"
-                style={{ "--a": index }}
-                key={s.id}
-                tabIndex={-1}
-              >
-                <small>{s.fullRide ? "Full ride" : s.renewable ? "Renewable" : "One-time"}</small>
-                <strong>{s.name}</strong>
-                <em>{s.amount}</em>
-              </Link>
-            ))}
-          </div>
-          <div className="ring-floor" aria-hidden="true" />
-        </div>
-      </section>
-
-      {/* COMPASS */}
-      <section className="landing-compass reveal" ref={compassRef}>
-        <div className="landing-compass-copy">
-          <p className="section-label">YOUR JOURNEY</p>
-          <h2>
-            Don't just plan
-            <br />
-            <span>where you're <em>going.</em></span>
-          </h2>
-          <p>
-            Your high school experience is a journey. NORTH gives you
-            a place to explore it. Choose a destination, discover
-            opportunities, and keep moving toward the future you want.
-          </p>
-          <Link to="/compass" className="btn btn-primary compass-landing-button">
-            Explore Compass <span className="arrow">→</span>
-          </Link>
-        </div>
-
-        <div className="landing-planet-preview">
-          <div className="landing-stars" aria-hidden="true" />
-          <div className="landing-orbit landing-orbit-one" aria-hidden="true" />
-          <div className="landing-orbit landing-orbit-two" aria-hidden="true" />
-          <div className="landing-planet">
-            <video
-              className="landing-earth-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-label="Earth rotating in space"
-            >
-              <source
-                src="https://svs.gsfc.nasa.gov/vis/a000000/a002700/a002709/a002709.mp4"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-          <div className="landing-planet-label">
-            <span>YOUR NEXT DESTINATION</span>
-            <strong>Earth</strong>
-          </div>
-        </div>
-      </section>
-
-      {/* MAKE IT YOURS */}
-      <section className="why-section reveal">
-        <div className="why-content">
-          <p className="section-label">MAKE IT YOURS</p>
-          <h2>
-            Your information.
-            <br />
-            <span>Your <em>direction.</em></span>
-          </h2>
-          <p>
-            Save your GPA, resume, goals and scholarship list in My North.
-            Everything stays on your device. No account, no sign-up.
-          </p>
-          <Link to="/me" className="btn btn-primary">
-            Open My North <span className="arrow">→</span>
-          </Link>
-        </div>
-
-        {/* Product preview: tilts toward the cursor */}
-        <div className="preview-tilt tilt">
-          <div className="preview" aria-hidden="true">
-            <div className="preview-bar">
-              <span />
-              <span />
-              <span />
-              <p>north / my-north</p>
-            </div>
-            <div className="preview-body">
-              <aside className="preview-side">
-                <b>NORTH ✦</b>
-                <i className="on">My North</i>
-                <i>GPA</i>
-                <i>Resume Maker</i>
-                <i>Goals</i>
-                <i>Scholarships</i>
-                <i>Test Prep</i>
-              </aside>
-              <div className="preview-main">
-                <p className="preview-hi">Hi, Maya.</p>
-                <div className="preview-grid">
-                  <div className="preview-card">
-                    <small>Weighted GPA</small>
-                    <strong className="accent">4.21</strong>
-                    <div className="preview-bars">
-                      <span style={{ "--h": "62%" }} />
-                      <span style={{ "--h": "74%" }} />
-                      <span style={{ "--h": "86%" }} />
-                      <span style={{ "--h": "20%" }} className="dim" />
-                    </div>
-                  </div>
-                  <div className="preview-card">
-                    <small>Scholarships</small>
-                    <div className="preview-pipe">
-                      <span><b>6</b>Saved</span>
-                      <span><b>3</b>Applying</span>
-                      <span><b>2</b>Sent</span>
-                    </div>
-                    <div className="preview-row">
-                      <em>Coolidge Scholarship</em>
-                      <u>Full ride</u>
-                    </div>
-                    <div className="preview-row">
-                      <em>Davidson Fellows</em>
-                      <u>$25K+</u>
-                    </div>
-                  </div>
-                  <div className="preview-card wide">
-                    <small>Goals</small>
-                    <div className="preview-goal"><i />Finish robotics season portfolio</div>
-                    <div className="preview-goal"><i className="b" />Raise ACT math to a 30</div>
-                    <div className="preview-goal done"><i className="g" />Ask for a recommendation letter</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <span className="preview-chip chip-a" aria-hidden="true">✦ Saved on this device</span>
-          <span className="preview-chip chip-b" aria-hidden="true">GPA 4.21 ↑</span>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="how reveal">
-        <div className="how-copy">
-          <p className="section-label">HOW IT WORKS</p>
-          <h2>
-            Less searching.
-            <br />
-            <span>More <em>building.</em></span>
-          </h2>
-        </div>
-
-        <ol className="how-steps">
-          {steps.map((step, index) => (
-            <li key={step.title} className={activeStep === index ? "open" : ""}>
-              <button
-                type="button"
-                aria-expanded={activeStep === index}
-                onClick={() => setActiveStep(index)}
-              >
-                <span className="how-num">{index + 1}.</span>
-                {step.title}
-              </button>
-              {activeStep === index && (
-                <div className="how-body">
-                  <p>{step.text}</p>
-                  <Link to={step.link.to} className="btn btn-sm">
-                    {step.link.label} <span className="arrow">→</span>
-                  </Link>
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="home-cta reveal">
-        <BackgroundPaths />
-        <div className="cta-orbs" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <p className="section-label">START HERE</p>
-        <h2>
-          Ready to find
-          <br />
-          <span>your <em>North?</em></span>
-        </h2>
-        <div className="home-cta-actions">
-          <Link to="/me" className="btn btn-primary btn-lg">
-            Open My North <span className="arrow">→</span>
-          </Link>
-          <ScheduleTemplateDownload className="btn btn-lg" />
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

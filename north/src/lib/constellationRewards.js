@@ -1,3 +1,5 @@
+import { recordActivity } from "./storage";
+
 const STORAGE_KEY = "north-constellation-progress";
 
 export const constellationCatalog = [
@@ -73,6 +75,7 @@ export function awardConstellationStars(starsEarned) {
   }
 
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  recordActivity(STORAGE_KEY);
   window.dispatchEvent(new Event("north-constellations-updated"));
   return { newlyUnlocked };
 }

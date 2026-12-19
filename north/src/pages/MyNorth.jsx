@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import JourneyPath from "../components/JourneyPath";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
@@ -22,7 +23,6 @@ import {
 import { getConstellationProgress } from "../lib/constellationRewards";
 import { useInstall } from "../lib/install";
 import "./MyNorth.css";
-import Marquee from "../components/Marquee";
 
 const CITIZENSHIP_OPTIONS = [
   { value: "", label: "Prefer not to say" },
@@ -45,6 +45,16 @@ function MyNorth() {
   const [dataMessage, setDataMessage] = useState("");
   const fileInput = useRef(null);
   const install = useInstall();
+  const location = useLocation();
+
+  // Links like /me#journey or /me#profile land on that section.
+  useEffect(() => {
+    if (!location.hash) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [location.hash, location.key]);
 
   useEffect(() => {
     const refresh = () => setConstellations(getConstellationProgress());
@@ -153,13 +163,12 @@ function MyNorth() {
             </button>
           </div>
         </header>
-        <div className="page-strip">
-          <Marquee items={["PROFILE", "GPA", "SCHOLARSHIPS", "RESUME", "GOALS", "FOCUS"]} outline small />
-        </div>
+
+        <JourneyPath />
 
         <div className="me-grid">
           {/* PROFILE */}
-          <section className="me-card me-profile">
+          <section className="me-card me-profile" id="profile">
             <div className="me-card-head">
               <div>
                 <h2>Profile</h2>
@@ -432,11 +441,9 @@ function MyNorth() {
               <p>
                 {install.installed
                   ? "You're running North from your home screen. It works offline too."
-                  : install.isIOS
-                    ? "In Safari, tap Share, then Add to Home Screen. North opens full-screen and works offline."
-                    : install.canPrompt
-                      ? "Install North to open it from your home screen or dock. It works offline."
-                      : "Use your browser menu's Install or Add to Home Screen option to open North like an app."}
+                  : install.canPrompt
+                    ? "Install North to open it from your home screen or dock. It works offline."
+                    : `${install.help} North then opens in its own window and works offline.`}
               </p>
             </div>
           </section>

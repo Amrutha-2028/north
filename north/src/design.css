@@ -1,0 +1,223 @@
+/* ==========================================================================
+   North design layer (loads last)
+
+   Rules for every page except Compass, which keeps its immersive space scene:
+   - 90% neutral surfaces, 8% high-contrast text, 2% gold accent
+   - 1px structural borders (rgba(255,255,255,0.1)), no drop shadows, no glows
+   - no looping decoration; motion only as feedback (menus, dialogs, toasts)
+   - type does the work: Clash Display headlines, Geist text, serif italics
+   ========================================================================== */
+
+/* The page itself: flat, no starfield (Compass draws its own sky). */
+body::before {
+  display: none !important;
+}
+
+/* ---------- Flat surfaces ---------- */
+.page-transition > :not(.compass-page) *,
+.page-transition > :not(.compass-page) *::before,
+.page-transition > :not(.compass-page) *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Hover lifts and tilts read as gimmicks; borders carry hover state instead. */
+.page-transition > :not(.compass-page) [class*="card"]:hover,
+.page-transition > :not(.compass-page) .feature-card,
+.page-transition > :not(.compass-page) .tilt {
+  transform: none !important;
+}
+
+/* ---------- No looping decoration ---------- */
+.page-transition > :not(.compass-page) *:not(.nav-menu):not(.jp-card):not(.cmdk):not(.ask-phase) {
+  animation: none !important;
+}
+
+.sparkle-layer,
+.bg-paths,
+.marquee,
+.marquee-band,
+.page-strip,
+.page-header-marquee,
+.page-header-glow,
+.header-emblem,
+.scroll-indicator,
+.cta-orbs,
+.scroll-progress,
+.cursor-field {
+  display: none !important;
+}
+
+.page-header h1::after {
+  display: none !important;
+}
+
+.reveal,
+.reveal h2 > span,
+.reveal h2 > em {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ---------- Typography ---------- */
+h1 em,
+h2 em,
+.accent-serif {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--text) !important;
+}
+
+h1 span,
+h2 span {
+  color: var(--muted);
+}
+
+.section-label,
+.eyebrow {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Buttons: quiet rectangles; primary is high-contrast, not colored ---------- */
+.btn {
+  border-radius: var(--r);
+}
+
+.btn-primary::after,
+.btn-accent::after {
+  display: none;
+}
+
+.btn-primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-accent {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.btn .arrow {
+  opacity: 1;
+}
+
+/* Inputs: hairline borders, no glow */
+.page-transition > :not(.compass-page) input:focus,
+.page-transition > :not(.compass-page) select:focus,
+.page-transition > :not(.compass-page) textarea:focus {
+  border-color: var(--line-strong) !important;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* ---------- Icons (components/Icon.jsx) ---------- */
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  vertical-align: -0.125em;
+}
+
+/* ---------- Editorial columns instead of rounded card grids ----------
+   Informational "cards" (principles, tips, comparisons) lose their box and
+   become columns separated by a 1px rule. Interactive items (scholarships,
+   resume entries, My North panels) keep a light bordered container. */
+.page-transition > :not(.compass-page) :is(
+  .op-principle-item,
+  .tp-principle-card,
+  .tp-advice-card,
+  .tp-plan-card,
+  .ap-info-card,
+  .gpa-info-card,
+  .mistake-card,
+  .recommendation-card,
+  .comparison-card,
+  .op-break-step,
+  .op-break-mini-card,
+  .requirement-card,
+  .career-track
+) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* Bordered containers that remain: hairline, small radius, flat fill */
+.page-transition > :not(.compass-page) :is(.sch-card, .me-card, .course-card, .rm-form-section, .rm-activity-card, .priority-section, .todo-section, .gpa-year, .op-guide-card) {
+  border-color: var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  background: var(--bg-raised) !important;
+}
+
+/* Floating helper buttons: neutral */
+.north-signal {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--bg-raised) !important;
+  color: var(--text-2) !important;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(11, 11, 12, 0.86) !important;
+  border-bottom-color: var(--line) !important;
+}
+
+.nav-link,
+.nav-search {
+  border-radius: var(--r) !important;
+}
+
+.nav-link.active {
+  color: var(--text);
+  box-shadow: inset 0 -1px 0 var(--gold) !important;
+  border-radius: 0 !important;
+}
+
+.nav-me {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r) !important;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+.nav-me:hover,
+.nav-me.active {
+  border-color: var(--text-2);
+}
+
+.nav-avatar {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+.logo-star,
+.logo-mark {
+  color: var(--gold);
+}

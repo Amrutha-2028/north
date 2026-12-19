@@ -4,7 +4,7 @@ const routes = [
   "/", "/courses", "/schedule", "/ap-classes", "/gpa",
   "/goals", "/compass", "/submit-info",
   "/test-prep", "/opportunities", "/resume-maker",
-  "/scholarships", "/me",
+  "/scholarships", "/me", "/ask", "/how-it-works",
 ];
 
 // North saves data on the device, so clear it between clicks to keep each
@@ -43,6 +43,14 @@ const existingGoal = {
 };
 
 async function mockBackend(page) {
+  // AI: never call the real model or download the embedding model in tests.
+  await page.route(/huggingface\.co|hf\.co/, (route) => route.abort());
+  await page.route("**/api/ask", (route) =>
+    route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "not_configured" }) })
+  );
+  await page.route("**/api/polish", (route) =>
+    route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "not_configured" }) })
+  );
   await page.route("**/auth/v1/**", (route) => {
     const isUserRequest = new URL(route.request().url()).pathname.endsWith("/user");
     return route.fulfill({
@@ -128,7 +136,7 @@ test("home pillars lead to the matching guides", async ({ page }) => {
 
   for (const [path, heading] of pillars) {
     await page.goto("/");
-    await page.locator(`a.feature-card[href="${path}"]`).click();
+    await page.locator(`.ln-index a[href="${path}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
   }
@@ -169,9 +177,17 @@ test("compass selection and focus timer controls respond", async ({ page }) => {
   await expect(page.getByText("40", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Focus here/ }).click();
   await expect(page.getByRole("button", { name: /Close focus timer/ })).toBeVisible();
+  // Scenes: whole planet by default, North adds the orbit ring, Constellation is just the sky.
+  await expect(page.getByRole("button", { name: "Planet", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".focus-backdrop-planet")).toBeVisible();
+  await expect(page.locator(".focus-world")).toHaveCount(0);
+  await page.getByRole("button", { name: "North", exact: true }).click();
+  await expect(page.locator(".focus-world")).toBeVisible();
   const constellation = page.getByRole("button", { name: "Constellation" });
   await constellation.click();
   await expect(constellation).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".focus-world")).toHaveCount(0);
+  await expect(page.locator(".focus-backdrop-planet")).toHaveCount(0);
   await page.getByRole("button", { name: "Begin focus" }).click();
   await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
   await page.getByRole("button", { name: "Pause" }).click();
@@ -214,7 +230,7 @@ test("scholarship tabs group results and saved items reach My North", async ({ p
 
   await page.goto("/me");
   await page.getByLabel("Full name").fill("Sam Rivera");
-  await page.getByLabel("Grade").selectOption("11");
+  await page.locator("#profile").getByLabel("Grade").selectOption("11");
   await expect(page.getByRole("heading", { name: "Hi, Sam." })).toBeVisible();
   await expect(page.locator(".me-list")).toContainText("The Gates Scholarship");
 

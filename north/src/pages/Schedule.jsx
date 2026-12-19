@@ -11,11 +11,9 @@ function Schedule() {
             <Navbar />
 
             <PageHeader
-        glyph="▦"
-        marquee={["GRADUATION REQUIREMENTS", "COMPUTER SCIENCE", "HEALTHCARE", "BUSINESS", "ART & DESIGN", "HUMANITIES"]}
-                number="SCHEDULE PLANNING"
+                number="Four-year plan"
                 title="Schedule Guide"
-                subtitle="Build a schedule that works for you."
+                subtitle="Lay out all four years around graduation requirements first, then fit electives to what you want to study."
             />
 
             <main className="guide-page">
