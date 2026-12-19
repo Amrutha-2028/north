@@ -1,44 +1,45 @@
 /* ==========================================================================
-   My North journey: Duolingo-style quest path
+   My North journey: quest path
+   Neutral structure with 1px borders. Gold marks only "you are here":
+   the current quest, the streak and progress.
    ========================================================================== */
 
 .journey {
-  margin: 8px 0 28px;
-  padding: clamp(16px, 2.4vw, 28px);
-  border: 1px solid var(--line-strong);
+  margin: 8px 0 32px;
+  border: 1px solid var(--line);
   border-radius: var(--r-xl);
-  background:
-    radial-gradient(ellipse 60% 50% at 70% 0%, rgba(99, 174, 245, 0.1), transparent 70%),
-    var(--bg-raised);
 }
 
-/* ---------- Stats bar ---------- */
+/* ---------- Stats row ---------- */
 .jp-stats {
   display: grid;
-  grid-template-columns: auto minmax(200px, 1.4fr) auto minmax(220px, 1fr);
-  gap: 12px;
-  align-items: stretch;
+  grid-template-columns: auto minmax(200px, 1.4fr) auto minmax(240px, 1fr);
+  border-bottom: 1px solid var(--line);
 }
 
-.jp-stat {
+.jp-stat,
+.jp-week {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface);
+  padding: 16px 20px;
+}
+
+.jp-stats > * + * {
+  border-left: 1px solid var(--line);
 }
 
 .jp-stat > span {
-  font-size: 24px;
+  color: var(--muted);
+  font-size: 20px;
   line-height: 1;
 }
 
 .jp-stat strong {
   display: block;
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -47,23 +48,9 @@
   font-size: 12px;
 }
 
-.jp-streak .jp-flame {
-  filter: grayscale(1) opacity(0.45);
-  transition: filter 0.4s var(--ease);
-}
-
-.jp-streak.lit .jp-flame {
-  filter: none;
-  animation: flameFlicker 1.6s ease-in-out infinite;
-}
-
+.jp-streak.lit .jp-flame,
 .jp-streak.lit strong {
-  color: #ffb057;
-}
-
-@keyframes flameFlicker {
-  0%, 100% { transform: scale(1) rotate(-3deg); }
-  50% { transform: scale(1.14) rotate(3deg); }
+  color: var(--gold);
 }
 
 .jp-xp-body {
@@ -76,19 +63,16 @@
 }
 
 .jp-bar {
-  height: 8px;
-  margin: 6px 0 4px;
+  height: 3px;
+  margin: 8px 0 6px;
   overflow: hidden;
-  border-radius: 999px;
   background: var(--surface-3);
 }
 
 .jp-bar span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), var(--gold));
-  box-shadow: 0 0 12px rgba(243, 216, 155, 0.6);
+  background: var(--gold);
   transition: width 0.8s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
@@ -96,51 +80,46 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface);
 }
 
 .jp-week span {
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: 6px;
   color: var(--faint);
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 10.5px;
 }
 
 .jp-week i {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1.5px dashed var(--line-strong);
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 12px;
   font-style: normal;
 }
 
 .jp-week span.on i {
-  border: 0;
-  background: rgba(255, 150, 60, 0.18);
+  border-color: var(--gold-line);
+  color: var(--gold);
 }
 
 .jp-week span.today {
   color: var(--text);
 }
 
-.jp-week span.today i {
-  border-color: var(--gold);
+.jp-week span.today:not(.on) i {
+  border-style: dashed;
+  border-color: var(--line-strong);
 }
 
 /* ---------- Body ---------- */
 .jp-body {
   display: grid;
-  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-  gap: clamp(16px, 3vw, 40px);
-  margin-top: 22px;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
 }
 
 .jp-side {
@@ -148,58 +127,56 @@
   top: calc(var(--nav-h) + 16px);
   align-self: start;
   display: grid;
-  gap: 14px;
+  gap: 18px;
+  padding: 24px 20px;
 }
 
 .jp-side h2 {
   margin: 0;
-  font-size: 24px;
-  letter-spacing: -0.02em;
+  font-size: 26px;
 }
 
 .jp-side-sub {
-  margin: -8px 0 0;
+  margin: -10px 0 0;
   color: var(--text-2);
   font-size: 14px;
 }
 
 .jp-today {
-  --unit: var(--accent);
-  position: relative;
-  overflow: hidden;
-  padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--unit) 55%, transparent);
-  border-radius: var(--r-lg);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--unit) 18%, transparent), transparent 70%), var(--surface);
-  box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--unit) 80%, transparent);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  border-radius: var(--r);
+  background: var(--bg-raised);
 }
 
 .jp-today-label {
-  color: var(--unit);
+  color: var(--gold);
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 
 .jp-today-main {
   display: flex;
   gap: 12px;
-  margin: 10px 0 14px;
+  margin: 12px 0 16px;
 }
 
 .jp-today-icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--unit) 22%, transparent);
-  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 18px;
 }
 
 .jp-today-main strong {
-  font-size: 16px;
+  font-size: 15.5px;
 }
 
 .jp-today-main p,
@@ -218,33 +195,33 @@
 }
 
 .jp-today-actions > span {
-  color: var(--gold);
+  color: var(--muted);
   font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
 }
 
 .jp-checkins {
   display: grid;
-  gap: 6px;
+  border-top: 1px solid var(--line);
 }
 
 .jp-checkins h3 {
-  margin: 4px 0 2px;
+  margin: 14px 0 6px;
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .jp-checkin {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  gap: 12px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -254,8 +231,7 @@
 }
 
 .jp-checkin:hover {
-  border-color: var(--line-strong);
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .jp-checkin > span:first-child {
@@ -264,14 +240,15 @@
   place-items: center;
   width: 28px;
   height: 28px;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .jp-checkin.done > span:first-child {
-  background: var(--green-soft);
-  color: var(--green);
-  font-weight: 700;
+  color: var(--text);
+  border-color: var(--line-strong);
 }
 
 .jp-checkin small {
@@ -283,73 +260,103 @@
 /* ---------- Path ---------- */
 .jp-path {
   display: grid;
-  gap: 18px;
+  gap: 0;
+  border-left: 1px solid var(--line);
 }
 
-.jp-unit {
-  --unit: var(--accent);
+.jp-unit + .jp-unit {
+  border-top: 1px solid var(--line);
 }
 
 .jp-unit-banner {
-  width: 100%;
-  border: 0;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
-  border-radius: var(--r-lg);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--unit) 85%, #0b1626), color-mix(in srgb, var(--unit) 45%, #0b1626));
-  color: #0b1626;
-  box-shadow: 0 6px 0 color-mix(in srgb, var(--unit) 45%, #000);
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jp-unit-banner:hover {
+  background: var(--accent-soft);
 }
 
 .jp-unit-banner small {
   display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  opacity: 0.75;
+  letter-spacing: 0.1em;
 }
 
 .jp-unit-banner strong {
   display: block;
+  font-family: var(--display);
   font-size: 20px;
-  letter-spacing: -0.01em;
+  font-weight: 600;
 }
 
 .jp-unit-banner span {
+  color: var(--text-2);
   font-size: 13.5px;
-  font-weight: 500;
 }
 
 .jp-unit-count {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 52px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: rgba(11, 22, 38, 0.82);
-  color: var(--text) !important;
+  gap: 10px;
+  color: var(--muted) !important;
   font-family: var(--mono);
-  font-weight: 600 !important;
+  font-size: 12.5px !important;
 }
 
-.jp-unit.locked .jp-unit-banner {
-  filter: grayscale(0.85) brightness(0.7);
+.jp-chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  transition: rotate 0.2s var(--ease), margin 0.2s var(--ease);
+}
+
+.jp-unit-banner[aria-expanded="true"] .jp-chevron {
+  margin-top: 4px;
+  rotate: 225deg;
+}
+
+.jp-unit.locked .jp-unit-banner strong,
+.jp-unit.locked .jp-unit-banner span {
+  color: var(--muted);
+}
+
+.jp-unit-dots {
+  display: flex;
+  gap: 6px;
+  padding: 0 22px 18px;
+}
+
+.jp-unit-dots span {
+  width: 18px;
+  height: 3px;
+  background: var(--surface-3);
+}
+
+.jp-unit-dots span.done {
+  background: var(--text-2);
 }
 
 .jp-track {
   position: relative;
-  margin-top: 12px;
+  margin: 4px 0 20px;
 }
 
 .jp-line {
@@ -362,10 +369,9 @@
 
 .jp-line path {
   fill: none;
-  stroke: color-mix(in srgb, var(--unit) 45%, transparent);
-  stroke-dasharray: 2 12;
-  stroke-linecap: round;
-  stroke-width: 5;
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 6;
+  stroke-width: 1.5;
 }
 
 .jp-node-wrap {
@@ -382,96 +388,64 @@
 }
 
 .jp-node {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 66px;
-  height: 62px;
-  border: 0;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--surface-3);
-  box-shadow: 0 7px 0 #0a1524;
-  font-size: 26px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 22px;
   cursor: pointer;
-  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease);
 }
 
 .jp-node:hover {
-  transform: translateY(-2px);
-}
-
-.jp-node:active {
-  transform: translateY(5px);
-  box-shadow: 0 2px 0 #0a1524;
-}
-
-.jp-node.is-open {
-  background: color-mix(in srgb, var(--unit) 30%, var(--surface-2));
-  box-shadow: 0 7px 0 color-mix(in srgb, var(--unit) 25%, #0a1524);
-}
-
-.jp-node.is-current {
-  background: var(--unit);
-  box-shadow: 0 7px 0 color-mix(in srgb, var(--unit) 50%, #000), 0 0 0 8px color-mix(in srgb, var(--unit) 22%, transparent);
-  animation: nodePulse 2s ease-in-out infinite;
-}
-
-@keyframes nodePulse {
-  0%, 100% { box-shadow: 0 7px 0 color-mix(in srgb, var(--unit) 50%, #000), 0 0 0 6px color-mix(in srgb, var(--unit) 25%, transparent); }
-  50% { box-shadow: 0 7px 0 color-mix(in srgb, var(--unit) 50%, #000), 0 0 0 14px color-mix(in srgb, var(--unit) 8%, transparent); }
+  border-color: var(--text-2);
+  color: var(--text);
 }
 
 .jp-node.is-done {
-  background: linear-gradient(160deg, #ffe39b, #f5b84a);
-  box-shadow: 0 7px 0 #a8701f, 0 0 22px rgba(245, 199, 106, 0.45);
-  color: #5a3a08;
-  font-size: 28px;
-  font-weight: 800;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.jp-node.is-current {
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
 }
 
 .jp-node.is-locked {
-  filter: grayscale(1) brightness(0.75);
-  font-size: 20px;
+  border-color: var(--line);
+  color: var(--faint);
+  font-size: 18px;
 }
 
 .jp-start {
   position: absolute;
-  top: 31px;
-  left: calc(50% + 46px);
+  top: 28px;
+  left: calc(50% + 40px);
   translate: 0 -50%;
-  padding: 5px 10px;
-  border: 2px solid var(--unit);
-  border-radius: 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-xs);
   background: var(--bg);
-  color: var(--unit);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
   white-space: nowrap;
-  animation: startBob 1.4s ease-in-out infinite;
-}
-
-.jp-start::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  border: 7px solid transparent;
-  border-right-color: var(--unit);
-  translate: 0 -50%;
-}
-
-@keyframes startBob {
-  50% { transform: translateX(5px); }
 }
 
 .jp-node-label {
   max-width: 140px;
-  margin-top: 12px;
+  margin-top: 10px;
+  padding: 1px 6px;
+  background: var(--bg);
   color: var(--text-2);
   font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
   text-align: center;
 }
 
@@ -481,18 +455,20 @@
   top: calc(100% + 8px);
   left: 50%;
   width: min(300px, 80vw);
-  padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--unit) 55%, transparent);
+  padding: 16px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   background: var(--bg-raised);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
   text-align: left;
   translate: -50% 0;
-  animation: cardIn 0.18s var(--ease);
+  animation: cardIn 0.15s var(--ease);
 }
 
 @keyframes cardIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .jp-card-head {
@@ -502,7 +478,8 @@
 }
 
 .jp-card-icon {
-  font-size: 22px;
+  color: var(--text-2);
+  font-size: 20px;
 }
 
 .jp-card-head strong {
@@ -535,6 +512,9 @@
 }
 
 .jp-card-lock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--muted) !important;
   font-size: 12.5px !important;
 }
@@ -547,9 +527,11 @@
 }
 
 .jp-card-done {
-  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
   font-size: 13px;
-  font-weight: 600;
 }
 
 /* ---------- Celebration toast (JourneyCelebrations) ---------- */
@@ -560,34 +542,37 @@
   z-index: 300;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   max-width: calc(100vw - 32px);
-  padding: 12px 18px 12px 12px;
-  border: 1px solid var(--gold-line);
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   background: var(--bg-raised);
-  box-shadow: 0 20px 60px -16px rgba(0, 0, 0, 0.8), 0 0 40px rgba(243, 216, 155, 0.2);
   translate: -50% 0;
-  animation: toastIn 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  animation: toastIn 0.35s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
 @keyframes toastIn {
-  from { opacity: 0; transform: translateY(-24px) scale(0.9); }
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 
 .jp-toast-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold-line);
   border-radius: 50%;
-  background: linear-gradient(160deg, #ffe39b, #f5b84a);
-  font-size: 22px;
+  color: var(--gold);
+  font-size: 18px;
 }
 
 .jp-toast strong {
   display: block;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .jp-toast small {
@@ -595,11 +580,16 @@
   font-size: 13px;
 }
 
+.jp-toast small a {
+  border-bottom: 1px solid var(--line-strong);
+}
+
 .jp-toast-xp {
-  margin-left: 6px;
+  margin-left: 8px;
   color: var(--gold);
   font-family: var(--mono);
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .jp-toast-close {
@@ -623,9 +613,8 @@
   position: absolute;
   top: -12px;
   left: var(--left);
-  width: 8px;
-  height: 14px;
-  border-radius: 2px;
+  width: 2px;
+  height: 12px;
   background: var(--c);
   animation: confettiFall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) forwards;
 }
@@ -633,19 +622,19 @@
 @keyframes confettiFall {
   to {
     transform: translate(var(--drift), 105vh) rotate(var(--spin));
-    opacity: 0.4;
+    opacity: 0;
   }
 }
 
 /* ---------- Navbar streak badge ---------- */
 .nav-streak {
-  margin-left: 2px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(255, 150, 60, 0.18);
-  color: #ffb057;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  color: var(--gold);
+  font-family: var(--mono);
   font-size: 12px;
-  font-weight: 700;
 }
 
 /* ---------- Responsive ---------- */
@@ -654,8 +643,19 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .jp-stats > * {
+    border-left: 0 !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jp-stats > :nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
   .jp-week {
     grid-column: 1 / -1;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
   }
 
   .jp-body {
@@ -664,21 +664,31 @@
 
   .jp-side {
     position: static;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jp-path {
+    border-left: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .jp-toast {
-    width: calc(100vw - 24px);
-  }
-
-  .jp-stats {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .jp-xp {
     grid-column: 1 / -1;
     order: -1;
+    border-right: 0 !important;
+  }
+
+  .jp-stats > :nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .jp-stats > :nth-child(2) {
+    border-right: 0;
+  }
+
+  .jp-toast {
+    width: calc(100vw - 24px);
   }
 
   .jp-node-label {
@@ -687,60 +697,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jp-node.is-current,
-  .jp-start,
-  .jp-streak.lit .jp-flame,
-  .jp-confetti {
-    animation: none !important;
-  }
-
   .jp-confetti {
     display: none;
   }
-}
-
-.jp-chevron {
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  rotate: 45deg;
-  transition: rotate 0.2s var(--ease), margin 0.2s var(--ease);
-}
-
-.jp-unit-banner[aria-expanded="true"] .jp-chevron {
-  margin-top: 4px;
-  rotate: 225deg;
-}
-
-.jp-unit-banner:active {
-  transform: translateY(3px);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--unit) 45%, #000);
-}
-
-.jp-unit-dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 0 4px;
-}
-
-.jp-unit-dots span {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--surface-3);
-}
-
-.jp-unit-dots span.done {
-  background: linear-gradient(160deg, #ffe39b, #f5b84a);
-  box-shadow: 0 0 8px rgba(245, 199, 106, 0.5);
-}
-
-/* Labels sit on a pill so the dotted path runs behind them. */
-.jp-node-label {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--bg-raised);
 }

@@ -22,7 +22,6 @@ import {
 } from "../lib/scholarships";
 import { getConstellationProgress } from "../lib/constellationRewards";
 import { useInstall } from "../lib/install";
-import Marquee from "../components/Marquee";
 import "./MyNorth.css";
 
 const CITIZENSHIP_OPTIONS = [
@@ -164,9 +163,6 @@ function MyNorth() {
             </button>
           </div>
         </header>
-        <div className="page-strip">
-          <Marquee items={["PROFILE", "GPA", "SCHOLARSHIPS", "RESUME", "GOALS", "FOCUS"]} outline small />
-        </div>
 
         <JourneyPath />
 

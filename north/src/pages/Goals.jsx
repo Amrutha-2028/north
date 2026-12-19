@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { KEYS, usePersistentState } from "../lib/storage";
 import "./Goals.css";
-import Marquee from "../components/Marquee";
+import Icon from "../components/Icon";
 
 function Goals() {
   const [storedGoals, setGoals] = usePersistentState(KEYS.goals, []);
@@ -166,9 +166,6 @@ function Goals() {
             Add Goal
           </button>
         </section>
-        <div className="page-strip">
-          <Marquee items={["SHORT TERM", "LONG TERM", "PRIORITIES", "TO-DO", "KEEP MOVING"]} outline small />
-        </div>
 
         {/* ADD GOAL FORM */}
         {showForm && (
@@ -363,7 +360,7 @@ function Goals() {
                       onClick={() => toggleComplete(goal)}
                       aria-label="Complete goal"
                     >
-                      {goal.completed ? "✓" : ""}
+                      {goal.completed && <Icon name="check" />}
                     </button>
 
                     <div className="priority-content">
@@ -475,7 +472,7 @@ function Goals() {
                           "--goal-color": goal.color,
                         }}
                       >
-                        {goal.completed ? "✓" : ""}
+                        {goal.completed && <Icon name="check" />}
                       </span>
 
                       <span className="todo-text">
@@ -534,7 +531,7 @@ function Goals() {
                           "--goal-color": goal.color,
                         }}
                       >
-                        {goal.completed ? "✓" : ""}
+                        {goal.completed && <Icon name="check" />}
                       </span>
 
                       <span className="todo-text">

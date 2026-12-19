@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./PolishButton.css";
+import Icon from "./Icon";
 
 /**
  * "Polish with AI" for one resume entry: sends the entry to /api/polish and
@@ -34,7 +35,7 @@ function PolishButton({ entry, section, onApply }) {
   return (
     <div className="polish">
       <button type="button" className="polish-button" onClick={polish} disabled={!hasContent || state.status === "loading"}>
-        <span aria-hidden="true">✦</span> {state.status === "loading" ? "Polishing…" : "Polish with AI"}
+        <Icon name="sparkles" /> {state.status === "loading" ? "Polishing…" : "Polish with AI"}
       </button>
 
       {state.status === "error" && <p className="polish-error">{state.message}</p>}

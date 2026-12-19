@@ -5,6 +5,7 @@ import { openSearch } from "../lib/ai/searchEvents";
 import { KEYS, useProfile, usePersistentState } from "../lib/storage";
 import { computeStreak } from "../lib/journey";
 import "./Navbar.css";
+import Icon from "./Icon";
 
 const directLinks = [
   { to: "/scholarships", label: "Scholarships" },
@@ -61,7 +62,7 @@ function Navbar() {
     <header className="navbar" ref={navRef}>
       <div className="navbar-inner">
         <Link to="/" className="logo" aria-label="North home" onClick={closeAll}>
-          NORTH<span className="logo-star" aria-hidden="true">✦</span>
+          NORTH<Icon name="north" className="logo-star" />
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
@@ -126,12 +127,12 @@ function Navbar() {
             onClick={closeAll}
           >
             <span className="nav-avatar" aria-hidden="true">
-              {initial || "✦"}
+              {initial || <Icon name="north" />}
             </span>
             My North
             {streak > 0 && (
               <span className="nav-streak" title={`${streak}-day streak`} aria-label={`${streak}-day streak`}>
-                🔥{streak}
+                <Icon name="flame" />{streak}
               </span>
             )}
           </Link>
@@ -152,7 +153,7 @@ function Navbar() {
       {mobileOpen && (
         <div className="nav-sheet">
           <Link to="/me" className="nav-sheet-me" onClick={closeAll}>
-            <span className="nav-avatar" aria-hidden="true">{initial || "✦"}</span>
+            <span className="nav-avatar" aria-hidden="true">{initial || <Icon name="north" />}</span>
             <span>
               <strong>My North</strong>
               <small>Profile, GPA, resume and saved scholarships</small>

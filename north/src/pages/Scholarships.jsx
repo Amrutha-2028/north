@@ -217,11 +217,9 @@ function Scholarships() {
       <Navbar />
 
       <PageHeader
-        glyph="$"
-        number="FUND YOUR FUTURE"
-        title={<>Scholarships worth your <em>time</em></>}
-        subtitle="Sort them by amount, merit, location, grade and citizenship. Save the ones you want and track them from here to your inbox."
-        marquee={["FULL RIDES", "MERIT", "NEED-BASED", "STATE AWARDS", "SENIORS", "NO CITIZENSHIP REQUIRED"]}
+        number="Scholarships"
+        title="Scholarships, filtered to you"
+        subtitle="Sort by amount, merit, location, grade and citizenship. Save the ones that fit and track each one from saved to submitted."
       />
 
       <main className="sch-page">

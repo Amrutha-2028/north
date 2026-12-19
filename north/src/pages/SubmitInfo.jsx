@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import Navbar from "../components/Navbar";
+import Icon from "../components/Icon";
 
 function SubmitInfo() {
     const [type, setType] = useState("idea");
@@ -50,7 +51,7 @@ function SubmitInfo() {
         <main className="submit-page">
 
             <section className="submit-card">
-                <div className="submit-icon">✦</div>
+                <div className="submit-icon"><Icon name="send" /></div>
 
                 <p className="submit-label">NORTH / TRANSMISSION</p>
 
@@ -64,7 +65,7 @@ function SubmitInfo() {
 
                 {submitted ? (
                     <div className="submit-success">
-                        <div className="success-star">✦</div>
+                        <div className="success-star"><Icon name="check-circle" /></div>
 
                         <h2>Transmission received.</h2>
 
@@ -95,7 +96,7 @@ function SubmitInfo() {
                                     className={type === "idea" ? "active" : ""}
                                     onClick={() => setType("idea")}
                                 >
-                                    ✦ Idea
+                                    <Icon name="bulb" /> Idea
                                 </button>
 
                                 <button

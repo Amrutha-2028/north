@@ -4,9 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import "./lib/install";
 import "./search-focus.css";
-import { initSpotlight } from "./lib/spotlight";
-
-initSpotlight();
+import "./design.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

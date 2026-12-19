@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import PageHeader from "../components/PageHeader";
 import Footer from "../components/Footer";
 import "./Opportunities.css";
+import Icon from "../components/Icon";
 
 const guides = [
   {
@@ -316,7 +317,7 @@ function GuideCard({ guide, index, expanded, onToggle }) {
           ))}
 
           <div className="op-guide-tip">
-            <span className="op-tip-symbol">✦</span>
+            <span className="op-tip-symbol"><Icon name="bulb" /></span>
             <p>{guide.tip}</p>
           </div>
         </div>
@@ -346,11 +347,9 @@ function Opportunities() {
     <div className="op-page">
       <Navbar />
       <PageHeader
-        glyph="✦"
-        marquee={["INTERNSHIPS & RESEARCH", "COLD EMAILS", "COMPETITIONS", "CLUBS & VOLUNTEERING", "PERSONAL PROJECTS", "LEADERSHIP", "SUMMER BREAK"]}
-        number="PURSUE WHAT INTERESTS YOU"
+        number="Extracurriculars"
         title="Extracurriculars Guide"
-        subtitle="Explore projects, service, research, competitions, and meaningful ways to contribute."
+        subtitle="How to find internships, research, competitions and summer programs, and how to email the people who can open those doors."
       />
 
       <main className="op-main">
@@ -369,17 +368,17 @@ function Opportunities() {
 
           <div className="op-principle-grid">
             <div className="op-principle-item">
-              <span className="op-principle-icon" aria-hidden="true">✦</span>
+              <span className="op-principle-icon"><Icon name="north" /></span>
               <h3>Find your interests</h3>
               <p>Explore questions and subjects that genuinely excite you.</p>
             </div>
             <div className="op-principle-item">
-              <span className="op-principle-icon" aria-hidden="true">✦</span>
+              <span className="op-principle-icon"><Icon name="north" /></span>
               <h3>Take action</h3>
               <p>Build, investigate, compete, volunteer, or contribute.</p>
             </div>
             <div className="op-principle-item">
-              <span className="op-principle-icon" aria-hidden="true">✦</span>
+              <span className="op-principle-icon"><Icon name="north" /></span>
               <h3>Keep growing</h3>
               <p>Reflect, improve your skills, and follow through.</p>
             </div>
@@ -428,7 +427,7 @@ function Opportunities() {
           </div>
 
           <div className="op-side-note">
-            <span>✦</span>
+            <Icon name="north" />
             <p>
               You can have more than one interest. A student who loves both
               computer science and baking doesn't have to turn baking into a
@@ -491,7 +490,7 @@ function Opportunities() {
               onClick={() => copyText(emailTemplate, setCopiedTemplate)}
             >
               {copiedTemplate ? "Copied!" : "Copy email template"}
-              <span aria-hidden="true">{copiedTemplate ? "✓" : "↗"}</span>
+              <Icon name={copiedTemplate ? "check" : "copy"} />
             </button>
           </div>
 
@@ -540,7 +539,7 @@ function Opportunities() {
             onClick={() => copyText(trackerText, setTrackerCopied)}
           >
             {trackerCopied ? "Headers copied!" : "Copy spreadsheet headers"}
-            <span aria-hidden="true">{trackerCopied ? "✓" : "↗"}</span>
+            <Icon name={trackerCopied ? "check" : "copy"} />
           </button>
           <p className="op-small-note">
             Paste the copied headers into the first row of a spreadsheet.
@@ -565,7 +564,7 @@ function Opportunities() {
         </p>
 
         <div className="op-break-feature">
-          <div className="op-break-feature-icon">✦</div>
+          <div className="op-break-feature-icon"><Icon name="north" /></div>
           <div>
             <span className="op-break-feature-label">THE MAIN IDEA</span>
             <h3>Choose depth over a dozen commitments.</h3>
@@ -636,7 +635,7 @@ function Opportunities() {
 
         <div className="op-break-bottom-grid">
           <div className="op-break-mini-card">
-            <span className="op-break-mini-icon">☀</span>
+            <span className="op-break-mini-icon"><Icon name="sun" /></span>
             <h3>Summer break</h3>
             <p>
               Use the longer stretch of time to develop a substantial project,
@@ -646,7 +645,7 @@ function Opportunities() {
           </div>
 
           <div className="op-break-mini-card">
-            <span className="op-break-mini-icon">☾</span>
+            <span className="op-break-mini-icon"><Icon name="moon" /></span>
             <h3>Winter break</h3>
             <p>
               Revisit your goals, make progress on a project, prepare for
@@ -657,7 +656,7 @@ function Opportunities() {
         </div>
 
         <div className="op-break-reminder">
-          <span className="op-break-reminder-star">✧</span>
+          <span className="op-break-reminder-star"><Icon name="bell" /></span>
           <p>
             <strong>Remember:</strong> Breaks are opportunities, not deadlines
             to become a completely different person. Make progress on something
@@ -667,7 +666,7 @@ function Opportunities() {
       </section>
 
         <section className="op-ending">
-          <span className="op-ending-star">✦</span>
+          <span className="op-ending-star"><Icon name="north" /></span>
           <h2>You don't need the whole map.</h2>
           <p>
             You just need a place to begin. Pick one thing that interests you,

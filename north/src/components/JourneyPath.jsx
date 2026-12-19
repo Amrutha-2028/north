@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { todayKey } from "../lib/storage";
 import { useJourney, weeklyReminderIcs } from "../lib/journey";
 import "./JourneyPath.css";
+import Icon from "./Icon";
 
 // Duolingo-style zig-zag: each node shifts left/right along a gentle wave.
 const WAVE = [0, 56, 84, 56, 0, -56, -84, -56];
@@ -73,7 +74,7 @@ function QuestCard({ quest, locked, lockedBy, markManual, onClose }) {
   return (
     <div className="jp-card" role="dialog" aria-label={quest.title}>
       <div className="jp-card-head">
-        <span className="jp-card-icon" aria-hidden="true">{quest.icon}</span>
+        <span className="jp-card-icon"><Icon name={quest.icon} /></span>
         <div>
           <strong>{quest.title}</strong>
           <small>
@@ -85,15 +86,15 @@ function QuestCard({ quest, locked, lockedBy, markManual, onClose }) {
         </button>
       </div>
       <p>{quest.desc}</p>
-      {locked && !quest.done && <p className="jp-card-lock">🔒 Finish {lockedBy} first, or jump ahead anyway.</p>}
+      {locked && !quest.done && <p className="jp-card-lock"><Icon name="lock" /> Finish {lockedBy} first, or jump ahead anyway.</p>}
       <div className="jp-card-actions">
         {(!quest.done || quest.every) && <QuestAction quest={quest} markManual={markManual} />}
         {quest.manual && quest.action !== "calendar" && (
           <button type="button" className="btn btn-sm" onClick={() => markManual(quest.id, !quest.done)}>
-            {quest.done ? "Undo" : "I did it ✓"}
+            {quest.done ? "Undo" : "Mark as done"}
           </button>
         )}
-        {quest.done && !quest.every && !quest.manual && <span className="jp-card-done">✓ Checked automatically</span>}
+        {quest.done && !quest.every && !quest.manual && <span className="jp-card-done"><Icon name="check" /> Checked automatically</span>}
       </div>
     </div>
   );
@@ -110,7 +111,7 @@ function WeekStrip({ days }) {
     <div className="jp-week" aria-label="This week's activity">
       {week.map((day) => (
         <span key={day.key} className={`${set.has(day.key) ? "on" : ""}${day.today ? " today" : ""}`}>
-          <i aria-hidden="true">{set.has(day.key) ? "🔥" : ""}</i>
+          <i aria-hidden="true">{set.has(day.key) && <Icon name="flame" />}</i>
           {day.label}
         </span>
       ))}
@@ -164,14 +165,14 @@ function JourneyPath() {
     <section className="journey" id="journey" aria-labelledby="journey-title">
       <div className="jp-stats">
         <div className={`jp-stat jp-streak${j.activeToday ? " lit" : ""}`}>
-          <span className="jp-flame" aria-hidden="true">🔥</span>
+          <span className="jp-flame"><Icon name="flame" /></span>
           <div>
             <strong>{j.streak}</strong>
             <small>day streak</small>
           </div>
         </div>
         <div className="jp-stat jp-xp">
-          <span aria-hidden="true">⭐</span>
+          <span><Icon name="star" /></span>
           <div className="jp-xp-body">
             <strong>
               {j.xp} XP · {j.rank.name}
@@ -179,11 +180,11 @@ function JourneyPath() {
             <div className="jp-bar" role="progressbar" aria-label="Progress to next rank" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(j.rankProgress * 100)}>
               <span style={{ width: `${Math.round(j.rankProgress * 100)}%` }} />
             </div>
-            <small>{j.nextRank ? `${j.nextRank.min - j.xp} XP to ${j.nextRank.name}` : "Top rank reached ✦"}</small>
+            <small>{j.nextRank ? `${j.nextRank.min - j.xp} XP to ${j.nextRank.name}` : "Top rank reached"}</small>
           </div>
         </div>
         <div className="jp-stat">
-          <span aria-hidden="true">🗺️</span>
+          <span><Icon name="map" /></span>
           <div>
             <strong>
               {j.doneMilestones}/{j.totalMilestones}
@@ -206,10 +207,10 @@ function JourneyPath() {
           </p>
 
           {j.today ? (
-            <div className="jp-today" style={{ "--unit": j.today.unit?.color || currentUnit?.color }}>
+            <div className="jp-today">
               <span className="jp-today-label">TODAY'S QUEST</span>
               <div className="jp-today-main">
-                <span className="jp-today-icon" aria-hidden="true">{j.today.icon}</span>
+                <span className="jp-today-icon"><Icon name={j.today.icon} /></span>
                 <div>
                   <strong>{j.today.title}</strong>
                   <p>{j.today.desc}</p>
@@ -234,7 +235,7 @@ function JourneyPath() {
               .flatMap((u) => u.quests)
               .map((q) => (
                 <button key={q.id} type="button" className={`jp-checkin${q.done ? " done" : ""}`} onClick={() => openQuest(q)}>
-                  <span aria-hidden="true">{q.done ? "✓" : q.icon}</span>
+                  <span><Icon name={q.done ? "check" : q.icon} /></span>
                   <span>
                     {q.title}
                     <small>{statusLine(q)}</small>
@@ -250,7 +251,7 @@ function JourneyPath() {
             const locked = !unit.recurring && unitIndex > j.currentUnitIndex;
             const progress = layout.points.filter((_, i) => unit.quests[i].done).length;
             return (
-              <div key={unit.id} className={`jp-unit${locked ? " locked" : ""}${unit.complete ? " complete" : ""}`} style={{ "--unit": unit.color }}>
+              <div key={unit.id} className={`jp-unit${locked ? " locked" : ""}${unit.complete ? " complete" : ""}`}>
                 <button
                   type="button"
                   className="jp-unit-banner"
@@ -263,7 +264,7 @@ function JourneyPath() {
                     <span>{unit.subtitle}</span>
                   </div>
                   <span className="jp-unit-count">
-                    {unit.complete ? "✓" : `${progress}/${unit.quests.length}`}
+                    {unit.complete ? <Icon name="check" label="Complete" /> : `${progress}/${unit.quests.length}`}
                     <i className="jp-chevron" aria-hidden="true" />
                   </span>
                 </button>
@@ -293,7 +294,7 @@ function JourneyPath() {
                           aria-label={`${quest.title}: ${quest.done ? "complete" : isCurrent ? "current quest" : locked ? "locked" : "to do"}`}
                           aria-expanded={openId === quest.id}
                         >
-                          <span aria-hidden="true">{quest.done ? "✓" : locked ? "🔒" : quest.icon}</span>
+                          <Icon name={quest.done ? "check" : locked ? "lock" : quest.icon} />
                         </button>
                         <span className="jp-node-label">{quest.title}</span>
                         {openId === quest.id && (

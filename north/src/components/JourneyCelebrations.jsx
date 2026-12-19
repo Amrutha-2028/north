@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useJourney } from "../lib/journey";
 import "./JourneyPath.css";
+import Icon from "./Icon";
 
-const COLORS = ["#f3d89b", "#63aef5", "#b69cf2", "#6ee7a8", "#f29b9b", "#ffffff"];
+const COLORS = ["#f5c76a", "#ededed", "#8b8b92", "#f5c76a", "#5f5f66"];
 
 function Confetti() {
   const pieces = useMemo(
@@ -60,7 +61,7 @@ function JourneyCelebrations() {
       fresh.length === 1
         ? { icon: fresh[0].icon, title: "Quest complete!", text: fresh[0].title, xp }
         : {
-            icon: "🏆",
+            icon: "trophy",
             title: firstVisit ? "Your journey is ready" : `${fresh.length} quests complete!`,
             text: firstVisit
               ? `You've already finished ${fresh.length} quests on North.`
@@ -88,7 +89,7 @@ function JourneyCelebrations() {
     <>
       <Confetti key={toast.text} />
       <div className="jp-toast" role="status">
-        <span className="jp-toast-icon" aria-hidden="true">{toast.icon}</span>
+        <span className="jp-toast-icon"><Icon name={toast.icon} /></span>
         <span>
           <strong>
             {toast.title}
