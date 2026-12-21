@@ -1,0 +1,99 @@
+.install-bar {
+  position: relative;
+  z-index: 55;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-raised);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.install-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(var(--max), 100% - var(--gutter) * 2);
+  min-height: 40px;
+  margin: 0 auto;
+  padding: 6px 0;
+}
+
+.install-bar-icon {
+  flex: none;
+  border-radius: 6px;
+}
+
+.install-bar-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.install-bar-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.install-bar-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.install-bar-button {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.install-bar-button:hover {
+  background: var(--gold-strong);
+}
+
+.install-bar-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.install-bar-close:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.install-bar-help {
+  width: min(var(--max), 100% - var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 0 10px 34px;
+  color: var(--accent-text);
+}
+
+@media (max-width: 640px) {
+  .install-bar-text span {
+    display: none;
+  }
+
+  .install-bar-help {
+    padding-left: 0;
+  }
+}
+
+@media print {
+  .install-bar {
+    display: none;
+  }
+}

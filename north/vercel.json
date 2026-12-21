@@ -1,3 +1,10 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|videos/|music/|.*\\..*).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/|assets/|videos/|music/|ai/|icons/|.*\\..*).*)", "destination": "/index.html" }],
+  "functions": {
+    "api/ask.js": { "maxDuration": 60 },
+    "api/polish.js": { "maxDuration": 30 }
+  },
+  "headers": [
+    { "source": "/ai/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }] }
+  ]
 }

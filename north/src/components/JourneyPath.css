@@ -1,0 +1,703 @@
+/* ==========================================================================
+   My North journey: quest path
+   Neutral structure with 1px borders. Gold marks only "you are here":
+   the current quest, the streak and progress.
+   ========================================================================== */
+
+.journey {
+  margin: 8px 0 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+}
+
+/* ---------- Stats row ---------- */
+.jp-stats {
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1.4fr) auto minmax(240px, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-stat,
+.jp-week {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.jp-stats > * + * {
+  border-left: 1px solid var(--line);
+}
+
+.jp-stat > span {
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.jp-stat strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.jp-stat small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.jp-streak.lit .jp-flame,
+.jp-streak.lit strong {
+  color: var(--gold);
+}
+
+.jp-xp-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-xp-body strong {
+  font-size: 16px;
+}
+
+.jp-bar {
+  height: 3px;
+  margin: 8px 0 6px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.jp-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.jp-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.jp-week span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.jp-week i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.jp-week span.on i {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.jp-week span.today {
+  color: var(--text);
+}
+
+.jp-week span.today:not(.on) i {
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+/* ---------- Body ---------- */
+.jp-body {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+}
+
+.jp-side {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  align-self: start;
+  display: grid;
+  gap: 18px;
+  padding: 24px 20px;
+}
+
+.jp-side h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.jp-side-sub {
+  margin: -10px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.jp-today {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  border-radius: var(--r);
+  background: var(--bg-raised);
+}
+
+.jp-today-label {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.jp-today-main {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.jp-today-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.jp-today-main strong {
+  font-size: 15.5px;
+}
+
+.jp-today-main p,
+.jp-today > p {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.jp-today-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jp-today-actions > span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.jp-checkins {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.jp-checkins h3 {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jp-checkin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jp-checkin:hover {
+  background: var(--accent-soft);
+}
+
+.jp-checkin > span:first-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.jp-checkin.done > span:first-child {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.jp-checkin small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Path ---------- */
+.jp-path {
+  display: grid;
+  gap: 0;
+  border-left: 1px solid var(--line);
+}
+
+.jp-unit + .jp-unit {
+  border-top: 1px solid var(--line);
+}
+
+.jp-unit-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jp-unit-banner:hover {
+  background: var(--accent-soft);
+}
+
+.jp-unit-banner small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.jp-unit-banner strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.jp-unit-banner span {
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+
+.jp-unit-count {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted) !important;
+  font-family: var(--mono);
+  font-size: 12.5px !important;
+}
+
+.jp-chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  transition: rotate 0.2s var(--ease), margin 0.2s var(--ease);
+}
+
+.jp-unit-banner[aria-expanded="true"] .jp-chevron {
+  margin-top: 4px;
+  rotate: 225deg;
+}
+
+.jp-unit.locked .jp-unit-banner strong,
+.jp-unit.locked .jp-unit-banner span {
+  color: var(--muted);
+}
+
+.jp-unit-dots {
+  display: flex;
+  gap: 6px;
+  padding: 0 22px 18px;
+}
+
+.jp-unit-dots span {
+  width: 18px;
+  height: 3px;
+  background: var(--surface-3);
+}
+
+.jp-unit-dots span.done {
+  background: var(--text-2);
+}
+
+.jp-track {
+  position: relative;
+  margin: 4px 0 20px;
+}
+
+.jp-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jp-line path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 6;
+  stroke-width: 1.5;
+}
+
+.jp-node-wrap {
+  position: absolute;
+  left: calc(50% + var(--x));
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  translate: -50% -50%;
+}
+
+.jp-node-wrap:has(.jp-card) {
+  z-index: 5;
+}
+
+.jp-node {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 22px;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.jp-node:hover {
+  border-color: var(--text-2);
+  color: var(--text);
+}
+
+.jp-node.is-done {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.jp-node.is-current {
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+}
+
+.jp-node.is-locked {
+  border-color: var(--line);
+  color: var(--faint);
+  font-size: 18px;
+}
+
+.jp-start {
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 40px);
+  translate: 0 -50%;
+  padding: 3px 8px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-xs);
+  background: var(--bg);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.jp-node-label {
+  max-width: 140px;
+  margin-top: 10px;
+  padding: 1px 6px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---------- Quest card ---------- */
+.jp-card {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: min(300px, 80vw);
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  text-align: left;
+  translate: -50% 0;
+  animation: cardIn 0.15s var(--ease);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.jp-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.jp-card-icon {
+  color: var(--text-2);
+  font-size: 20px;
+}
+
+.jp-card-head strong {
+  display: block;
+  font-size: 15px;
+}
+
+.jp-card-head small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.jp-card-head > div {
+  flex: 1;
+}
+
+.jp-card-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.jp-card p {
+  margin: 10px 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.jp-card-lock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+}
+
+.jp-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-card-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* ---------- Celebration toast (JourneyCelebrations) ---------- */
+.jp-toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  translate: -50% 0;
+  animation: toastIn 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.jp-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.jp-toast strong {
+  display: block;
+  font-size: 14.5px;
+}
+
+.jp-toast small {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.jp-toast small a {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-toast-xp {
+  margin-left: 8px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.jp-toast-close {
+  margin-left: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.jp-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.jp-confetti i {
+  position: absolute;
+  top: -12px;
+  left: var(--left);
+  width: 2px;
+  height: 12px;
+  background: var(--c);
+  animation: confettiFall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translate(var(--drift), 105vh) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* ---------- Navbar streak badge ---------- */
+.nav-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .jp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jp-stats > * {
+    border-left: 0 !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jp-stats > :nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
+  .jp-week {
+    grid-column: 1 / -1;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .jp-body {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-side {
+    position: static;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jp-path {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .jp-xp {
+    grid-column: 1 / -1;
+    order: -1;
+    border-right: 0 !important;
+  }
+
+  .jp-stats > :nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .jp-stats > :nth-child(2) {
+    border-right: 0;
+  }
+
+  .jp-toast {
+    width: calc(100vw - 24px);
+  }
+
+  .jp-node-label {
+    max-width: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-confetti {
+    display: none;
+  }
+}

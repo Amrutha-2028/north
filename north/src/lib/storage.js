@@ -1,4 +1,4 @@
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 
 /*
   On-device storage for North.
@@ -17,6 +17,21 @@ export const KEYS = {
   testScores: "north:test-scores",
   goals: "north-goals",
   constellations: "north-constellation-progress",
+  // Journey bookkeeping (see lib/journey.js)
+  updated: "north:updated", // { [key]: ISO time it last changed }
+  days: "north:days", // ["YYYY-MM-DD", ...] days with any activity, for streaks
+  journey: "north:journey", // { manual, asked }: things the student did
+  visited: "north:visited", // { [route]: ISO } guides opened
+  celebrated: "north:celebrated", // { [celebrationKey]: true } completions already celebrated
+};
+
+// Keys that record activity rather than being activity themselves, so writing
+// them never extends a streak (opening a page or seeing a toast isn't "doing").
+const META_KEYS = new Set([KEYS.updated, KEYS.days, KEYS.visited, KEYS.celebrated]);
+
+export const todayKey = (date = new Date()) => {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
 };
 
 const PREFIXES = ["north:", "north-"];
@@ -35,30 +50,38 @@ function readRaw(key) {
   }
 }
 
-function read(key, initial) {
+// Marks "nothing saved yet". Each component then uses its own default, so one
+// page's default (say, null) never leaks into another page that expects a
+// blank resume object.
+const MISSING = Symbol("north:missing");
+
+function readStored(key) {
   if (cache.has(key)) return cache.get(key);
 
-  let value;
+  let value = MISSING;
   const raw = readRaw(key);
   if (raw !== null) {
     try {
       value = JSON.parse(raw);
     } catch {
-      value = resolve(initial);
+      value = MISSING;
     }
-  } else {
-    value = resolve(initial);
   }
 
   cache.set(key, value);
   return value;
 }
 
+function read(key, initial) {
+  const value = readStored(key);
+  return value === MISSING ? resolve(initial) : value;
+}
+
 function notify(key) {
   listeners.get(key)?.forEach((listener) => listener());
 }
 
-function write(key, value) {
+function rawWrite(key, value) {
   cache.set(key, value);
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
@@ -66,6 +89,29 @@ function write(key, value) {
     // Storage can be full or blocked (private mode). Keep the in-memory value.
   }
   notify(key);
+}
+
+/** Saves a value and records when it changed and that today was an active day. */
+function write(key, value) {
+  rawWrite(key, value);
+  recordActivity(key);
+}
+
+/**
+ * Notes that `key` just changed: stamps its update time and marks today as an
+ * active day (streaks). Called by write(), and by modules that save to
+ * localStorage on their own, like the constellation rewards.
+ */
+export function recordActivity(key) {
+  if (META_KEYS.has(key)) return;
+
+  const updated = read(KEYS.updated, {});
+  rawWrite(KEYS.updated, { ...(updated && typeof updated === "object" ? updated : {}), [key]: new Date().toISOString() });
+
+  const today = todayKey();
+  const days = read(KEYS.days, []);
+  const list = Array.isArray(days) ? days : [];
+  if (list[list.length - 1] !== today) rawWrite(KEYS.days, [...list.filter((d) => d !== today), today].slice(-400));
 }
 
 function subscribe(key, listener) {
@@ -91,20 +137,23 @@ if (typeof window !== "undefined") {
 
 /** Like useState, but saved on this device and shared across pages. */
 export function usePersistentState(key, initial) {
-  const value = useSyncExternalStore(
+  const stored = useSyncExternalStore(
     useCallback((listener) => subscribe(key, listener), [key]),
-    () => read(key, initial),
-    () => resolve(initial)
+    () => readStored(key),
+    () => MISSING
   );
+  // This component's own default, created once (stable, so React doesn't re-render forever).
+  const [fallback] = useState(() => resolve(initial));
+  const value = stored === MISSING ? fallback : stored;
 
   const setValue = useCallback(
     (next) => {
-      const current = read(key, initial);
+      // Build on exactly what's on screen: the saved value, or this component's own default.
+      const saved = readStored(key);
+      const current = saved === MISSING ? fallback : saved;
       write(key, typeof next === "function" ? next(current) : next);
     },
-    // `initial` is only a fallback for the first read, so it is not a dependency.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [key]
+    [key, fallback]
   );
 
   return [value, setValue];
@@ -170,7 +219,7 @@ export function importAll(backup) {
   let count = 0;
   Object.entries(backup.data).forEach(([key, value]) => {
     if (!PREFIXES.some((prefix) => key.startsWith(prefix))) return;
-    write(key, value);
+    rawWrite(key, value); // keep the backup's own timestamps and streak days
     count += 1;
   });
   window.dispatchEvent(new Event("north-constellations-updated"));

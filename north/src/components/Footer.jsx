@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { navGroups } from "../lib/nav";
 import "./Footer.css";
+import Icon from "./Icon";
 
 function Footer() {
   return (
@@ -8,7 +9,7 @@ function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            NORTH <span aria-hidden="true">✦</span>
+            NORTH <Icon name="north" className="logo-mark" />
           </Link>
           <p>
             Your guide to planning high school,
@@ -33,6 +34,8 @@ function Footer() {
         <div className="footer-column">
           <h4>North</h4>
           <Link to="/scholarships">Scholarships</Link>
+          <Link to="/ask">Ask North</Link>
+          <Link to="/how-it-works">How the AI works</Link>
           <Link to="/submit-info">Send a signal</Link>
         </div>
 

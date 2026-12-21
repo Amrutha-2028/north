@@ -43,6 +43,68 @@
   transform: none;
 }
 
+/* Planet scene: the whole planet, large, as the backdrop. No orbit, stars or moons. */
+.focus-backdrop-planet {
+  position: absolute;
+  top: 50%;
+  right: clamp(8px, 5vw, 96px);
+  /* Leave room for the navbar and install bar so the whole planet shows. */
+  width: min(calc(100svh - 230px), 52vw, 800px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+  animation: planetBackdropIn 1.4s cubic-bezier(0.2, 1, 0.3, 1) both, planetBackdropDrift 40s ease-in-out 1.4s infinite alternate;
+}
+
+.focus-backdrop-planet img,
+.focus-backdrop-planet video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+.focus-backdrop-planet.is-ringed {
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 42%, #000 75%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 42%, #000 75%, transparent 100%);
+}
+
+.focus-backdrop-planet.is-ringed img,
+.focus-backdrop-planet.is-ringed video {
+  transform: scale(1.25);
+}
+
+.mode-planet .focus-background-tint {
+  background:
+    radial-gradient(circle at 72% 50%, color-mix(in srgb, var(--focus-accent) 14%, transparent), transparent 55%),
+    linear-gradient(90deg, rgba(4, 10, 24, 0.9) 0%, rgba(4, 10, 24, 0.45) 38%, rgba(4, 10, 24, 0) 62%);
+}
+
+@keyframes planetBackdropIn {
+  from {
+    opacity: 0;
+    scale: 1.25;
+    filter: blur(12px);
+  }
+}
+
+@keyframes planetBackdropDrift {
+  to {
+    scale: 1.06;
+    rotate: 4deg;
+  }
+}
+
+.focus-world-spacer {
+  min-height: 1px;
+}
+
 @keyframes bgDrift {
   to {
     transform: scale(1.2) translate(-2%, -1%);
@@ -658,6 +720,22 @@
   .focus-world {
     order: -1;
     width: min(360px, 80vw);
+  }
+
+  .focus-backdrop-planet {
+    top: calc(var(--nav-h) + 8px);
+    right: 50%;
+    width: min(96vw, 460px);
+    translate: 50% 0;
+    opacity: 0.9;
+  }
+
+  .mode-planet .focus-background-tint {
+    background: linear-gradient(180deg, rgba(4, 10, 24, 0) 0%, rgba(4, 10, 24, 0.55) 45%, rgba(4, 10, 24, 0.9) 100%);
+  }
+
+  .focus-world-spacer {
+    display: none;
   }
 
   .focus-main {

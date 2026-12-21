@@ -54,8 +54,33 @@ export function useInstall() {
     return choice?.outcome === "accepted";
   };
 
-  const isIOS =
-    typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent);
-
-  return { ...state, isIOS, promptInstall };
+  const platform = detectPlatform();
+  return { ...state, isIOS: platform === "ios", platform, help: INSTALL_HELP[platform], promptInstall };
 }
+
+/*
+  Which install path this browser has. Chrome, Edge, Brave, Opera and Samsung
+  Internet fire beforeinstallprompt (one click). The others need a manual step,
+  so the install bar shows the exact menu path instead.
+*/
+export function detectPlatform(ua = typeof navigator !== "undefined" ? navigator.userAgent : "") {
+  const touchMac = typeof navigator !== "undefined" && navigator.maxTouchPoints > 1 && /macintosh/i.test(ua);
+  if (/iphone|ipad|ipod/i.test(ua) || touchMac) return "ios";
+  if (/android/i.test(ua)) return /firefox/i.test(ua) ? "android-firefox" : "android";
+  if (/firefox/i.test(ua)) return "firefox";
+  if (/edg\//i.test(ua)) return "edge";
+  if (/chrome|chromium|crios/i.test(ua)) return "chrome";
+  if (/safari/i.test(ua) && /macintosh/i.test(ua)) return "mac-safari";
+  return "other";
+}
+
+export const INSTALL_HELP = {
+  ios: "In Safari, tap Share, then Add to Home Screen.",
+  android: "Open the browser menu (⋮) and tap Install app or Add to Home screen.",
+  "android-firefox": "Open the menu (⋮) and tap Install.",
+  chrome: "Click the install icon at the right of the address bar, or open ⋮ → Cast, save and share → Install page as app.",
+  edge: "Click the app icon in the address bar, or open … → Apps → Install this site as an app.",
+  "mac-safari": "In Safari, open File → Add to Dock.",
+  firefox: "Firefox on desktop can't install web apps. Open North in Chrome, Edge or Safari to install it.",
+  other: "Use your browser's Install or Add to Home Screen option.",
+};
