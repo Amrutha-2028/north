@@ -975,3 +975,81 @@
     animation: none !important;
   }
 }
+
+/* Surprise me: random planet */
+.surprise-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(243, 216, 155, 0.45);
+  border-radius: 999px;
+  background: rgba(243, 216, 155, 0.1);
+  color: #f3d89b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.surprise-button:hover {
+  background: rgba(243, 216, 155, 0.2);
+  transform: translateY(-1px);
+}
+
+.surprise-button:disabled {
+  opacity: 0.5;
+}
+
+/* Study squad shortcuts */
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.squad-entry-button,
+.squad-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(143, 199, 242, 0.4);
+  border-radius: 999px;
+  background: rgba(10, 22, 44, 0.6);
+  color: #d9efff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.squad-entry-button {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.squad-jump {
+  position: absolute;
+  top: 34px;
+  right: 6px;
+  z-index: 400;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.squad-entry-button:hover,
+.squad-jump:hover {
+  border-color: rgba(143, 199, 242, 0.8);
+  background: rgba(52, 127, 196, 0.3);
+}
+
+.squad-jump span {
+  color: #8fc7f2;
+}

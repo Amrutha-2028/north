@@ -15,7 +15,7 @@ High school planning advice is spread across counselor handouts, college website
 | Page | Route | What it does |
 | --- | --- | --- |
 | **Home** | `/` | Landing page with an overview of what North covers. |
-| **Compass** | `/compass` | A focus hub with **study squads**: start or join a squad with a 6-character code, see who is focusing right now, and work toward a shared weekly goal of focus minutes. Pick what you're working on (quick tasks, deep work, projects, creative work), run a Pomodoro-style **focus timer** with ambient space music and planet video backdrops, and earn stars that unlock **constellations**. |
+| **Compass** | `/compass` | A focus hub with **study squads** (one click from the Compass intro, the orbit screen, or Prepare → Study squads): start or join a squad with a 6-character code, see who is focusing right now, and work toward a shared weekly goal of focus minutes. Pick what you're working on (quick tasks, deep work, projects, creative work), run a Pomodoro-style **focus timer** with ambient space music and planet video backdrops, and earn stars that light **14 constellations**. **Surprise me** spins the ring to a random planet. |
 | **Courses** | `/courses` | Typical high school courses by subject, plus how to read a college's Common Data Set to see what it values. |
 | **Schedule** | `/schedule` | How to build a four-year plan around graduation requirements and career interests (CS, healthcare and more). Includes a downloadable **Excel schedule template**. |
 | **AP Classes** | `/ap-classes` | What each AP covers, when students usually take it, and example AP sequences. |
@@ -35,6 +35,10 @@ High school planning advice is spread across counselor handouts, college website
   <img src="docs/compass.webp" alt="Compass focus hub" width="49%" />
   <img src="docs/gpa.webp" alt="GPA calculator" width="49%" />
 </p>
+
+## First-visit tour
+
+New visitors get a one-minute guided tour: a welcome card, then the menus, search, My North, the journey, scholarships, Ask North and Compass, each highlighted in place. It never starts for people who already have North data or for automated browsers, and **Take the tour** in the footer replays it. Done or skipped is remembered in `localStorage` (`north:tour`).
 
 ## Study squads setup
 

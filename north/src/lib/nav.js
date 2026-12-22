@@ -22,6 +22,7 @@ export const navGroups = [
       { to: "/test-prep", label: "Test Prep", desc: "ACT, PSAT and SAT strategy" },
       { to: "/opportunities", label: "Extracurriculars", desc: "Internships, research, summers" },
       { to: "/compass", label: "Compass", desc: "Focus timer and constellations" },
+      { to: "/compass#squad", label: "Study squads", desc: "Focus with friends, one team goal" },
     ],
   },
 ];

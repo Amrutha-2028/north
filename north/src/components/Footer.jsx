@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { navGroups } from "../lib/nav";
+import { startTour } from "../lib/tour";
 import "./Footer.css";
 
 function Footer() {
@@ -36,6 +37,9 @@ function Footer() {
           <Link to="/ask">Ask North</Link>
           <Link to="/how-it-works">How the AI works</Link>
           <Link to="/submit-info">Send a signal</Link>
+          <button type="button" className="footer-tour" onClick={startTour}>
+            Take the tour
+          </button>
         </div>
 
         <div className="footer-column">
