@@ -1,7 +1,7 @@
 .ask-main {
   width: min(760px, 100% - var(--gutter) * 2);
   margin: 0 auto;
-  padding: 56px 0 40px;
+  padding: var(--space-page-top) 0 40px;
 }
 
 .ask-header h1 {
@@ -33,7 +33,7 @@
 }
 
 .ask-personal {
-  margin-top: 28px;
+  margin-top: var(--space-group);
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--r);

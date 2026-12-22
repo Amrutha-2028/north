@@ -1,8 +1,8 @@
 .schedule-step {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 32px;
-  padding: 40px 0;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 24px;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line);
   counter-increment: step;
 }
@@ -28,7 +28,7 @@
 
 .step-description {
   max-width: 60ch;
-  margin: 10px 0 24px;
+  margin: 8px 0 18px;
   color: var(--text-2);
   font-size: 15.5px;
 }

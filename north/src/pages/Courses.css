@@ -11,21 +11,20 @@
 /* Intro blocks */
 .course-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px 48px;
-  padding: 48px 0 40px;
+  justify-items: start;
+  gap: 0;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .course-intro-content h2 {
-  font-size: clamp(26px, 3.6vw, 40px);
+  font-size: var(--h2-section);
   letter-spacing: -0.04em;
 }
 
 .course-intro-content > p:not(.section-label) {
   max-width: 68ch;
-  margin-top: 14px;
+  margin-top: 10px;
   color: var(--text-2);
   font-size: 15px;
 }
@@ -44,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   height: 36px;
-  margin-top: 18px;
+  margin-top: 16px;
   padding: 0 14px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -73,7 +72,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
   background: rgba(11, 22, 38, 0.88);
   backdrop-filter: blur(12px);
@@ -122,7 +121,7 @@
 
 /* Subject rows */
 .course-section {
-  padding: 40px 0 0;
+  padding: 28px 0 0;
 }
 
 .course-section-header {
@@ -130,7 +129,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .course-section-header h2 {
@@ -230,7 +229,7 @@
 }
 
 .course-card h3 {
-  margin-top: 14px;
+  margin-top: 4px;
   font-size: 17px;
   letter-spacing: -0.02em;
 }
@@ -275,13 +274,13 @@
 /* AP vs Honors */
 .comparison-section,
 .recommendations-section {
-  padding-top: 72px;
+  padding-top: var(--space-section);
 }
 
 .comparison-section > h2,
 .recommendations-heading h2,
 .course-cta h2 {
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: var(--h2-section);
   letter-spacing: -0.045em;
 }
 
@@ -289,7 +288,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 28px;
+  margin-top: var(--space-group);
 }
 
 .comparison-card {
@@ -313,7 +312,7 @@
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
   gap: 12px;
-  padding: 12px 0;
+  padding: 9px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -331,9 +330,10 @@
 /* Recommendations */
 .recommendations-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 52ch);
+  justify-content: start;
   align-items: end;
-  gap: 16px 48px;
+  gap: 10px 40px;
 }
 
 .recommendations-heading p {
@@ -344,7 +344,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 28px;
+  margin-top: var(--space-group);
 }
 
 .recommendation-card {
@@ -383,9 +383,9 @@
   display: grid;
   justify-items: start;
   gap: 14px;
-  margin-top: 72px;
-  margin-bottom: 72px;
-  padding: 32px;
+  margin-top: var(--space-section);
+  margin-bottom: var(--space-page-end);
+  padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   background: radial-gradient(ellipse at 100% 0%, rgba(99, 174, 245, 0.14), transparent 55%), var(--surface);
