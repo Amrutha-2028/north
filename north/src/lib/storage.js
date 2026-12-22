@@ -23,6 +23,8 @@ export const KEYS = {
   journey: "north:journey", // { manual, asked }: things the student did
   visited: "north:visited", // { [route]: ISO } guides opened
   celebrated: "north:celebrated", // { [celebrationKey]: true } completions already celebrated
+  focusLog: "north:focus-log", // [{ at: ISO, minutes, planet }] finished focus sessions
+  squad: "north:squad", // { code, name, memberId, displayName } this device's study squad
 };
 
 // Keys that record activity rather than being activity themselves, so writing

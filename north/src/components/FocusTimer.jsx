@@ -1,6 +1,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { awardConstellationStars } from "../lib/constellationRewards";
+import { KEYS, usePersistentState } from "../lib/storage";
+import { focusLogEntry } from "../lib/journey";
 import "./FocusTimer.css";
 import Icon from "./Icon";
 
@@ -39,6 +41,9 @@ export default function FocusTimer({
   constellationPoster,
   accent = "#73b9ff",
   onClose,
+  onSessionLogged,
+  onRunningChange,
+  children,
 }) {
   const goalSeconds = Math.max(1, initialMinutes) * 60;
 
@@ -55,6 +60,7 @@ export default function FocusTimer({
   const [musicError, setMusicError] = useState("");
 
   const [backgroundMode, setBackgroundMode] = useState("planet");
+  const [, setFocusLog] = usePersistentState(KEYS.focusLog, []);
 
   const backgroundVideoRef = useRef(null);
   const audioRef = useRef(null);
@@ -139,6 +145,12 @@ export default function FocusTimer({
     return () => clearInterval(interval);
   }, [running, startedAt, goalSeconds]);
 
+  // Tell the page (study squad presence) when focus starts or stops.
+  useEffect(() => {
+    onRunningChange?.(running && startedAt !== null ? { status: "focusing", planet, endsAt: startedAt + goalSeconds * 1000 } : { status: "here" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, startedAt]);
+
   const formatTime = (seconds) => {
     const safe = Math.max(0, seconds);
     const minutes = Math.floor(safe / 60);
@@ -200,6 +212,14 @@ export default function FocusTimer({
     setSavedStars(stars);
     const reward = awardConstellationStars(stars);
     setConstellationReward(reward);
+
+    // Every finished minute counts toward event goals and the study squad.
+    const minutes = Math.floor(finalElapsed / 60);
+    if (minutes >= 1) {
+      const entry = focusLogEntry(minutes, planet);
+      setFocusLog((log) => [...(Array.isArray(log) ? log : []), entry].slice(-500));
+      onSessionLogged?.(entry);
+    }
 
     setStatus("complete");
   };
@@ -278,6 +298,8 @@ export default function FocusTimer({
             </button>
           ))}
         </div>
+
+        {children}
 
         <button className="focus-close" onClick={onClose} aria-label="Close focus timer" type="button">
           ×

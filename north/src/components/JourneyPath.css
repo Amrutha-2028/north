@@ -701,3 +701,329 @@
     display: none;
   }
 }
+
+/* ---------- Journey v2: week goal, freezes, event, unlocks, paths ---------- */
+.jp-week-wrap {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+}
+
+.jp-week-wrap .jp-week {
+  padding: 0;
+}
+
+.jp-week-goal {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+.jp-stats > .jp-week-wrap {
+  border-left: 1px solid var(--line);
+}
+
+.jp-freezes > span {
+  color: var(--text-2) !important;
+}
+
+.jp-mini {
+  height: 24px;
+  margin-left: 8px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jp-mini:hover {
+  color: var(--text);
+  border-color: var(--text-2);
+}
+
+/* Live event */
+.jp-event {
+  padding: 16px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r);
+  background: var(--gold-soft);
+}
+
+.jp-event.done {
+  border-color: var(--line);
+  background: var(--bg-raised);
+}
+
+.jp-event-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.jp-event > strong {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.jp-event > p {
+  margin: 4px 0 12px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.jp-event ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.jp-event li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.jp-event li > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-event li a {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-event li small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.jp-event li.done {
+  color: var(--muted);
+}
+
+.jp-event-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.jp-event li.done .jp-event-check {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.jp-event-reward {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Unlocks */
+.jp-unlocks {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.jp-unlocks h3 {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jp-unlock {
+  display: flex;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-unlock > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-unlock-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--faint);
+  font-size: 14px;
+}
+
+.jp-unlock.on .jp-unlock-icon {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.jp-unlock strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.jp-unlock:not(.on) strong {
+  color: var(--muted);
+}
+
+.jp-unlock small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.jp-unlock-body {
+  margin-top: 10px;
+}
+
+.jp-matches {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.jp-matches li::marker {
+  color: var(--faint);
+  font-family: var(--mono);
+}
+
+.jp-matches a {
+  color: var(--text);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-unlock-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.jp-unlock-link:hover {
+  border-color: var(--gold);
+}
+
+/* Path picker */
+.jp-path-head {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-path-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.jp-path-sub {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.jp-path-current {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.jp-path-current strong {
+  margin-left: 6px;
+  color: var(--text);
+}
+
+.jp-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.jp-path-option {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jp-path-option:hover {
+  background: var(--accent-soft);
+}
+
+.jp-path-option.on {
+  box-shadow: inset 2px 0 0 var(--gold) !important;
+}
+
+.jp-path-option strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.jp-path-option small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.jp-unit.is-path .jp-unit-banner small {
+  color: var(--gold);
+}
+
+@media (max-width: 980px) {
+  .jp-stats > .jp-week-wrap {
+    grid-column: 1 / -1;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .jp-paths {
+    grid-template-columns: 1fr;
+  }
+}

@@ -109,7 +109,7 @@ function AskNorth() {
   const update = (id, patch) =>
     setThread((items) => items.map((item) => (item.id === id ? { ...item, ...(typeof patch === "function" ? patch(item) : patch) } : item)));
 
-  const ask = async (question) => {
+  const ask = async (question, { personal = personalize } = {}) => {
     const text = question.trim();
     if (!text || busy) return;
     setDraft("");
@@ -117,7 +117,7 @@ function AskNorth() {
     // Counts toward the journey's "Ask North" quest.
     setJourney((current) => {
       const base = { ...defaultJourney, ...(current || {}) };
-      return { ...base, asked: (base.asked || 0) + 1 };
+      return { ...base, asked: (base.asked || 0) + 1, lastAskedAt: new Date().toISOString() };
     });
     const id = `${Date.now()}`;
     const history = thread
@@ -142,7 +142,7 @@ function AskNorth() {
         await streamAnswer({
           messages: [...history, { role: "user", content: text }],
           chunkIds: sources.map((c) => c.id),
-          profile: personalize ? summary : undefined,
+          profile: personal ? summary : undefined,
           signal: controller.signal,
           onEvent: (event) => {
             if (event.type === "text") update(id, (item) => ({ answer: item.answer + event.text, phase: "writing" }));
@@ -182,7 +182,9 @@ function AskNorth() {
     const question = location.state?.question;
     if (question && handledRef.current !== location.key) {
       handledRef.current = location.key;
-      ask(question);
+      // The resume review unlock asks with personal context on.
+      if (location.state?.personalize) setPersonalize(true);
+      ask(question, { personal: Boolean(location.state?.personalize) || personalize });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);

@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { navGroups } from "../lib/nav";
 import { openSearch } from "../lib/ai/searchEvents";
 import { KEYS, useProfile, usePersistentState } from "../lib/storage";
-import { computeStreak } from "../lib/journey";
+import { computeWeekly } from "../lib/journey";
 import "./Navbar.css";
 import Icon from "./Icon";
 
@@ -18,7 +18,8 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profile] = useProfile();
   const [days] = usePersistentState(KEYS.days, []);
-  const { streak } = computeStreak(days);
+  const [journeyState] = usePersistentState(KEYS.journey, null);
+  const { weekStreak: streak } = computeWeekly(days, journeyState?.freezesUsed || []);
   const navRef = useRef(null);
 
   const isActive = (path) =>
@@ -131,7 +132,7 @@ function Navbar() {
             </span>
             My North
             {streak > 0 && (
-              <span className="nav-streak" title={`${streak}-day streak`} aria-label={`${streak}-day streak`}>
+              <span className="nav-streak" title={`${streak}-week streak`} aria-label={`${streak}-week streak`}>
                 <Icon name="flame" />{streak}
               </span>
             )}
