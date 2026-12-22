@@ -4,7 +4,7 @@
   z-index: 50;
   height: var(--nav-h);
   border-bottom: 1px solid var(--line);
-  background: rgba(11, 11, 12, 0.78);
+  background: rgba(11, 22, 38, 0.78);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
 }

@@ -4,6 +4,16 @@ import { KEYS, todayKey, useProfile, usePersistentState } from "../lib/storage";
 import { PATHS, WEEKLY_GOAL, deadlineCalendarIcs, useJourney, weeklyReminderIcs } from "../lib/journey";
 import { matchScholarship, scholarships } from "../lib/scholarships";
 import "./JourneyPath.css";
+
+// Each unit on the map has its own color.
+const UNIT_COLORS = {
+  liftoff: "#63aef5",
+  path: "#6ee7a8",
+  record: "#b69cf2",
+  money: "#f3d89b",
+  explore: "#f29b9b",
+  orbit: "#8fc7f2",
+};
 import Icon from "./Icon";
 
 // Zig-zag: each node shifts left/right along a gentle wave.
@@ -457,12 +467,13 @@ function JourneyPath() {
           </div>
 
           {j.units.map((unit, unitIndex) => {
+            const unitColor = UNIT_COLORS[unit.path ? "path" : unit.id] || "#63aef5";
             const layout = unitLayouts[unitIndex];
             // Your chosen path is always open; other units unlock in order.
             const locked = !unit.recurring && !unit.path && unitIndex > j.currentUnitIndex;
             const progress = unit.quests.filter((q) => q.done).length;
             return (
-              <div key={unit.id} className={`jp-unit${locked ? " locked" : ""}${unit.complete ? " complete" : ""}${unit.path ? " is-path" : ""}`}>
+              <div key={unit.id} className={`jp-unit${locked ? " locked" : ""}${unit.complete ? " complete" : ""}${unit.path ? " is-path" : ""}`} style={{ "--unit": unitColor }}>
                 <button
                   type="button"
                   className="jp-unit-banner"

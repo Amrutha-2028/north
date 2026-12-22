@@ -6,7 +6,6 @@ import { KEYS, useProfile, usePersistentState } from "../lib/storage";
 import { computeGpa, createGpaState } from "../lib/gpa";
 import PolishButton from "../components/PolishButton";
 import "./ResumeMaker.css";
-import Icon from "../components/Icon";
 
 const makeEntry = () => ({
   id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -358,6 +357,8 @@ export default function ResumeMaker() {
           )}
           {filledNote && !showExample && <p className="rm-example-note">{filledNote}</p>}
         </header>
+        <div className="page-strip">
+        </div>
 
         <div className="rm-workspace">
           <div className="rm-editor">
@@ -598,7 +599,7 @@ export default function ResumeMaker() {
                   section.entries.some(hasEntryContent)
                 ) && (
                   <div className="rm-empty-preview">
-                    <Icon name="north" />
+                    <span>✦</span>
                     <p>Your resume will take shape here.</p>
                     <small>
                       Add your education, projects, activities, skills, or awards.

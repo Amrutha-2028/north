@@ -16,7 +16,7 @@
   gap: 10px;
   margin: 0 calc(var(--gutter) * -1);
   padding: 12px var(--gutter);
-  background: rgba(11, 11, 12, 0.86);
+  background: rgba(11, 22, 38, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);

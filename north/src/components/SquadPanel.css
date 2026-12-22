@@ -2,10 +2,12 @@
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto 32px;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  background: rgba(8, 8, 10, 0.72);
-  color: #ededed;
+  border: 1px solid rgba(150, 190, 230, 0.22);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 60% 60% at 90% 0%, rgba(99, 174, 245, 0.14), transparent 70%),
+    rgba(15, 31, 50, 0.78);
+  color: #f5f7fa;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -18,7 +20,7 @@
 
 .squad h3 {
   margin: 0 0 10px;
-  color: #8b8b92;
+  color: #8fa0b2;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
@@ -39,7 +41,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #f5c76a;
+  color: #8fc7f2;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -47,7 +49,7 @@
 
 .squad-muted {
   max-width: 60ch;
-  color: #8b8b92;
+  color: #8fa0b2;
   font-size: 13.5px;
   line-height: 1.55;
 }
@@ -57,12 +59,12 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(150, 190, 230, 0.2);
   border-radius: 8px;
 }
 
 .squad-code span {
-  color: #8b8b92;
+  color: #8fa0b2;
   font-size: 12px;
 }
 
@@ -79,10 +81,10 @@
   gap: 6px;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(150, 190, 230, 0.24);
   border-radius: 6px;
   background: transparent;
-  color: #d4d4d8;
+  color: #c5d0dc;
   font: inherit;
   font-size: 12.5px;
   cursor: pointer;
@@ -90,7 +92,7 @@
 
 .squad-code button:hover,
 .squad-actions button:hover {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(99, 174, 245, 0.6);
   color: #ffffff;
 }
 
@@ -104,7 +106,7 @@
 .squad-tabs {
   display: flex;
   gap: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(150, 190, 230, 0.14);
 }
 
 .squad-tabs button {
@@ -113,37 +115,37 @@
   border-bottom: 1px solid transparent;
   margin-bottom: -1px;
   background: transparent;
-  color: #8b8b92;
+  color: #8fa0b2;
   font: inherit;
   font-size: 13.5px;
   cursor: pointer;
 }
 
 .squad-tabs button[aria-selected="true"] {
-  border-bottom-color: #f5c76a;
-  color: #ededed;
+  border-bottom-color: #63aef5;
+  color: #f5f7fa;
 }
 
 .squad-form label {
   display: grid;
   gap: 6px;
-  color: #b8b8bd;
+  color: #c5d0dc;
   font-size: 13px;
 }
 
 .squad-form input {
   height: 40px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(150, 190, 230, 0.2);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #ededed;
+  background: rgba(10, 22, 38, 0.6);
+  color: #f5f7fa;
   font: inherit;
   font-size: 15px;
 }
 
 .squad-form input:focus {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(99, 174, 245, 0.6);
   outline: none;
 }
 
@@ -153,8 +155,9 @@
   padding: 0 16px;
   border: 0;
   border-radius: 7px;
-  background: #ededed;
-  color: #0b0b0c;
+  background: linear-gradient(135deg, #63aef5, #347fc4);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -8px rgba(99, 174, 245, 0.8);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -165,12 +168,12 @@
 }
 
 .squad-error {
-  color: #e8968f;
+  color: #f29b9b;
   font-size: 13px;
 }
 
 .squad-note {
-  color: #5f5f66;
+  color: #637890;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -189,7 +192,7 @@
 }
 
 .squad-goal-top span {
-  color: #b8b8bd;
+  color: #c5d0dc;
 }
 
 .squad-goal-top strong {
@@ -198,21 +201,23 @@
 }
 
 .squad-bar {
-  height: 4px;
+  height: 8px;
+  border-radius: 999px;
   margin: 10px 0 8px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(150, 190, 230, 0.1);
 }
 
 .squad-bar span {
   display: block;
   height: 100%;
-  background: #f5c76a;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #63aef5, #f3d89b);
   transition: width 0.8s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
 .squad-goal small {
-  color: #8b8b92;
+  color: #8fa0b2;
   font-size: 12.5px;
 }
 
@@ -221,7 +226,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(150, 190, 230, 0.14);
 }
 
 .squad-live,
@@ -238,14 +243,14 @@
   align-items: center;
   gap: 10px;
   padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(150, 190, 230, 0.1);
   font-size: 14px;
 }
 
 .squad-live li small,
 .squad-week li small {
   margin-left: auto;
-  color: #8b8b92;
+  color: #8fa0b2;
   font-size: 12.5px;
 }
 
@@ -253,7 +258,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5f5f66;
+  background: #637890;
 }
 
 .squad-live li.focusing .squad-dot {
@@ -272,10 +277,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(150, 190, 230, 0.24);
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.6);
-  color: #d4d4d8;
+  background: rgba(15, 31, 50, 0.7);
+  color: #c5d0dc;
   font-size: 12.5px;
 }
 

@@ -4,7 +4,6 @@ import {
   getConstellationProgress,
 } from "../lib/constellationRewards";
 import "./ConstellationCollection.css";
-import Icon from "./Icon";
 
 function ConstellationArt({ item }) {
   return (
@@ -59,7 +58,7 @@ export default function ConstellationCollection() {
           <span className="compass-eyebrow">YOUR NIGHT SKY</span>
           <h2 id="constellation-title">Light your constellations.</h2>
         </div>
-        <span className="constellation-total"><Icon name="north" /> {totalLit}/{totalStars}</span>
+        <span className="constellation-total">✦ {totalLit}/{totalStars}</span>
       </div>
       <p className="constellation-intro">
         Every {10} minutes of focus lights another star. Your progress stays on this device.

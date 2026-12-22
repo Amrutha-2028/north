@@ -8,9 +8,11 @@ function Courses() {
     <div className="page">
       <Navbar />
       <PageHeader
-        number="Courses"
-        title="Courses by subject"
-        subtitle="The classes most high schools offer in each subject, the skills each one builds, and how to check what a college expects."
+        glyph="▤"
+        marquee={["ENGLISH", "MATHEMATICS", "SCIENCE", "SOCIAL STUDIES", "HONORS", "AP", "ELECTIVES"]}
+        number="COURSE PLANNING"
+        title={<>Choose With <em>Purpose.</em></>}
+        subtitle="Explore your options. Build your foundation. Plan with intention."
       />
 
       {/* COURSE INTRO */}

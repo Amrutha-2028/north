@@ -4,7 +4,7 @@ import { SEASON_XP, useJourney, weekToFreeze } from "../lib/journey";
 import "./JourneyPath.css";
 import Icon from "./Icon";
 
-const COLORS = ["#f5c76a", "#ededed", "#8b8b92", "#f5c76a", "#5f5f66"];
+const COLORS = ["#63aef5", "#f3d89b", "#6ee7a8", "#b69cf2", "#f29b9b", "#8fc7f2"];
 
 function Confetti() {
   const pieces = useMemo(

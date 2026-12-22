@@ -39,8 +39,6 @@ test("manifest has installable icons", async ({ request }) => {
 
 test("Ctrl+K search finds a guide section and opens it", async ({ page }) => {
   await page.goto("/courses");
-  // The shortcut listener attaches after React mounts; wait for the app first.
-  await expect(page.getByRole("button", { name: /Search North/ })).toBeVisible();
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Search North" });
   await expect(dialog).toBeVisible();

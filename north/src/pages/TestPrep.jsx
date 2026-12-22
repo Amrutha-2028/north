@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { KEYS, usePersistentState } from "../lib/storage";
 import "./TestPrep.css";
-import Icon from "../components/Icon";
+import HeaderEmblem from "../components/HeaderEmblem";
 
 const defaultTestScores = {
   act: { english: 35, math: 30, reading: 27, science: 29 },
@@ -264,14 +264,15 @@ export default function TestPrep() {
 
       <main className="tp-main">
         <section className="tp-hero">
+          <HeaderEmblem glyph="◎" />
           <p className="section-label">ACT AND PSAT TEST PREP</p>
 
           <h1>ACT and PSAT Test Prep</h1>
 
           <p className="tp-hero-description">
-            Section-by-section strategy for the ACT, PSAT and SAT, a method
-            for reviewing practice tests, and calculators that estimate your
-            scores.
+            Standardized tests can feel like a maze when nobody has shown you
+            the map. Find strategies that actually help, learn from every
+            mistake, and build a plan that works for you.
           </p>
 
           <div className="tp-hero-actions">
@@ -285,18 +286,22 @@ export default function TestPrep() {
             </button>
 
             <a className="tp-text-link" href="#tp-start">
-              Explore the guide <Icon name="arrow-right" />
+              Explore the guide <span aria-hidden="true">↘</span>
             </a>
           </div>
 
           <div className="tp-hero-note">
-            <span className="tp-note-icon"><Icon name="north" /></span>
+            <span className="tp-note-icon" aria-hidden="true">
+              ✦
+            </span>
             <p>
               You don't need to study every hour of every day. You need to
               understand what you're missing and know what to do next.
             </p>
           </div>
         </section>
+        <div className="page-strip">
+        </div>
 
         <section className="tp-section tp-start-section" id="tp-start">
           <div className="tp-section-heading">
@@ -334,7 +339,9 @@ export default function TestPrep() {
             </article>
 
             <article className="tp-principle-card">
-              <span className="tp-principle-icon"><Icon name="north" /></span>
+              <span className="tp-principle-icon" aria-hidden="true">
+                ✧
+              </span>
               <h3>Learn from every test</h3>
               <p>
                 Review the questions you missed, guessed on, or solved slowly.
@@ -390,7 +397,7 @@ export default function TestPrep() {
           </div>
 
           <div className="tp-callout">
-            <Icon name="north" />
+            <span aria-hidden="true">✦</span>
             <p>
               <strong>Don't skip the review.</strong> Taking another practice
               test can help, but reviewing the last one is what tells you how
@@ -765,7 +772,9 @@ export default function TestPrep() {
                     gives a rough estimate on the 160–760 section scale.
                   </p>
                 </div>
-                <span className="tp-calculator-icon"><Icon name="trend" /></span>
+                <span className="tp-calculator-icon" aria-hidden="true">
+                  ✧
+                </span>
               </div>
 
               <div className="tp-slider-list">
@@ -828,7 +837,9 @@ export default function TestPrep() {
                     number of questions you got right.
                   </p>
                 </div>
-                <span className="tp-calculator-icon"><Icon name="trend" /></span>
+                <span className="tp-calculator-icon" aria-hidden="true">
+                  ✦
+                </span>
               </div>
 
               <div className="tp-index-inputs">
@@ -942,7 +953,9 @@ export default function TestPrep() {
         </section>
 
         <footer className="tp-footer">
-          <div className="tp-footer-star"><Icon name="north" /></div>
+          <div className="tp-footer-star" aria-hidden="true">
+            ✧
+          </div>
           <h2>One question at a time.</h2>
           <p>
             You do not need to know everything today. You just need a useful

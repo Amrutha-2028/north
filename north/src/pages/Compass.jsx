@@ -3,10 +3,10 @@ import Navbar from "../components/Navbar";
 import FocusTimer from "../components/FocusTimer";
 import ConstellationCollection from "../components/ConstellationCollection";
 import SquadPanel from "../components/SquadPanel";
+import Icon from "../components/Icon";
 import { logSquadSession, useSquad, useSquadPresence } from "../lib/squads";
 import WarpField from "../components/WarpField";
 import "./Compass.css";
-import Icon from "../components/Icon";
 
 /*
   Compass: pick a planet, then focus there.
@@ -495,7 +495,7 @@ export default function Compass() {
                   disabled={launching}
                 >
                   {launching ? "Entering orbit" : "Focus here"}
-                  <Icon name={launching ? "north" : "arrow-up-right"} />
+                  <span aria-hidden="true">{launching ? "✦" : "↗"}</span>
                 </button>
                 <div className="panel-arrows">
                   <button type="button" onClick={() => step(-1)} aria-label="Previous planet" disabled={launching}>
@@ -562,7 +562,7 @@ export default function Compass() {
           </div>
 
           <footer className="orbit-footer">
-            <span><Icon name="north" /> Choose a world. Settle in. Begin.</span>
+            <span>✦ Choose a world. Settle in. Begin.</span>
             <span className="orbit-keys">Use ← → to travel</span>
           </footer>
 

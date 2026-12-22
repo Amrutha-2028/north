@@ -63,9 +63,11 @@ function GPA() {
       <Navbar />
 
       <PageHeader
-        number="GPA"
+        glyph="∿"
+        marquee={["UNWEIGHTED", "WEIGHTED", "STANDARD", "HONORS", "AP", "FRESHMAN", "SOPHOMORE", "JUNIOR", "SENIOR"]}
+        number="GPA PLANNING"
         title="GPA Calculator"
-        subtitle="Enter your grades year by year. North shows your weighted and unweighted GPA and keeps them on this device."
+        subtitle="Understand your grades. See your progress. Plan ahead."
       />
 
       <main className="gpa-page">
