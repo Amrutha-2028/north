@@ -1,17 +1,18 @@
 .gpa-page {
   width: min(var(--max), 100% - var(--gutter) * 2);
   margin: 0 auto;
-  padding: 24px 0 96px;
+  padding: 16px 0 var(--space-page-end);
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 
 .gpa-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 50ch);
+  justify-content: start;
   align-items: end;
-  gap: 12px 48px;
-  padding: 16px 0 12px;
+  gap: 10px 40px;
+  padding: 12px 0 8px;
 }
 
 .gpa-intro .section-label {
@@ -20,7 +21,7 @@
 }
 
 .gpa-intro h2 {
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: var(--h2-section);
   letter-spacing: -0.04em;
 }
 

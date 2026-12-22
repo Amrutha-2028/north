@@ -1,14 +1,14 @@
 .footer {
   width: min(var(--max), 100% - var(--gutter) * 2);
   margin: 0 auto;
-  padding: 56px 0 28px;
+  padding: 36px 0 20px;
   border-top: 1px solid var(--line);
 }
 
 .footer-main {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
-  gap: 32px;
+  gap: 24px;
 }
 
 .footer-brand {
@@ -74,8 +74,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 48px;
-  padding-top: 20px;
+  margin-top: 28px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--faint);
   font-size: 12.5px;
