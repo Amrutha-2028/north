@@ -22,6 +22,7 @@ import MotionLayer from "./components/MotionLayer";
 import CommandPalette from "./components/CommandPalette";
 import HeadingFocus from "./components/HeadingFocus";
 import JourneyCelebrations from "./components/JourneyCelebrations";
+import GuidedTour from "./components/GuidedTour";
 import { useTrackVisit } from "./lib/journey";
 
 import "./App.css";
@@ -94,6 +95,7 @@ function App() {
       </Routes>
       </PageTransition>
       <SignalButton />
+      <GuidedTour />
       <Analytics />
     </BrowserRouter>
   );

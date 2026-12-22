@@ -104,3 +104,20 @@
     grid-column: 1 / -1;
   }
 }
+
+.footer-tour {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s var(--ease);
+}
+
+.footer-tour:hover {
+  color: var(--text);
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import FocusTimer from "../components/FocusTimer";
 import ConstellationCollection from "../components/ConstellationCollection";
+import { useLocation } from "react-router-dom";
 import SquadPanel from "../components/SquadPanel";
 import Icon from "../components/Icon";
 import { logSquadSession, useSquad, useSquadPresence } from "../lib/squads";
@@ -264,12 +265,16 @@ export default function Compass() {
   const [presence, setPresence] = useState({ status: "here" });
   const { squad } = useSquad();
 
-  // Links to /compass#squad land on the squad panel.
+  // Links to /compass#squad (from the menu, My North or the tour) land on the squad panel.
+  const { hash, key: locationKey } = useLocation();
   useEffect(() => {
-    if (screen !== "orbit" || window.location.hash !== "#squad") return undefined;
-    const timer = window.setTimeout(() => document.getElementById("squad")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    if (hash !== "#squad") return undefined;
+    const timer =
+      screen !== "orbit"
+        ? window.setTimeout(() => setScreen("orbit"), 0)
+        : window.setTimeout(() => document.getElementById("squad")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
     return () => window.clearTimeout(timer);
-  }, [screen]);
+  }, [screen, hash, locationKey]);
   const [selectedIndex, setSelectedIndex] = useState(2);
   const [rotation, setRotation] = useState(2);
   const [activePlanet, setActivePlanet] = useState(null);
@@ -315,6 +320,26 @@ export default function Compass() {
     setRotation((current) => current + delta);
     setSelectedIndex(index);
     setShowDuration(false);
+  };
+
+  // Surprise me: spin a full lap around the ring and land on a random planet.
+  const surprise = () => {
+    if (launching) return;
+    const count = destinations.length;
+    const offset = 1 + Math.floor(Math.random() * (count - 1));
+    const index = (selectedIndex + offset) % count;
+    setRotation((current) => current + offset + count);
+    setSelectedIndex(index);
+    setShowDuration(true);
+  };
+
+  const goToSquad = () => {
+    const scroll = () => document.getElementById("squad")?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+    if (screen === "orbit") scroll();
+    else {
+      window.history.replaceState(null, "", "#squad");
+      setScreen("orbit");
+    }
   };
 
   const step = (direction) =>
@@ -429,10 +454,15 @@ export default function Compass() {
               <strong>orbit.</strong>
             </h1>
             <p>Your high school journey has more than one direction.</p>
-            <button className="enter-compass-button" onClick={enter} type="button">
-              <span className="enter-ring" aria-hidden="true" />
-              Enter Compass <span aria-hidden="true">→</span>
-            </button>
+            <div className="intro-actions">
+              <button className="enter-compass-button" onClick={enter} type="button">
+                <span className="enter-ring" aria-hidden="true" />
+                Enter Compass <span aria-hidden="true">→</span>
+              </button>
+              <button className="squad-entry-button" onClick={goToSquad} type="button">
+                <Icon name="users" /> {squad ? `Your squad: ${squad.name}` : "Study with friends"}
+              </button>
+            </div>
           </div>
 
           <div className="intro-corner-note">
@@ -497,6 +527,9 @@ export default function Compass() {
                   {launching ? "Entering orbit" : "Focus here"}
                   <span aria-hidden="true">{launching ? "✦" : "↗"}</span>
                 </button>
+                <button className="surprise-button" type="button" onClick={surprise} disabled={launching}>
+                  <Icon name="sparkles" /> Surprise me
+                </button>
                 <div className="panel-arrows">
                   <button type="button" onClick={() => step(-1)} aria-label="Previous planet" disabled={launching}>
                     ←
@@ -513,6 +546,11 @@ export default function Compass() {
               <span className="world-count">
                 <i /> 8 WORLDS
               </span>
+              <button type="button" className="squad-jump" onClick={goToSquad}>
+                <Icon name="users" />
+                {squad ? `${squad.name} · ${squad.code}` : "Study squads"}
+                <span aria-hidden="true">↓</span>
+              </button>
 
               {/* Orbit lines drawn exactly on the planets' path, with comets */}
               <svg className="orbit-svg" aria-hidden="true">
