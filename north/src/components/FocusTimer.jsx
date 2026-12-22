@@ -1,8 +1,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { awardConstellationStars } from "../lib/constellationRewards";
+import { KEYS, usePersistentState } from "../lib/storage";
+import { focusLogEntry } from "../lib/journey";
 import "./FocusTimer.css";
-import Icon from "./Icon";
 
 const STAR_INTERVAL = 10 * 60;
 
@@ -39,6 +40,9 @@ export default function FocusTimer({
   constellationPoster,
   accent = "#73b9ff",
   onClose,
+  onSessionLogged,
+  onRunningChange,
+  children,
 }) {
   const goalSeconds = Math.max(1, initialMinutes) * 60;
 
@@ -55,6 +59,7 @@ export default function FocusTimer({
   const [musicError, setMusicError] = useState("");
 
   const [backgroundMode, setBackgroundMode] = useState("planet");
+  const [, setFocusLog] = usePersistentState(KEYS.focusLog, []);
 
   const backgroundVideoRef = useRef(null);
   const audioRef = useRef(null);
@@ -139,6 +144,12 @@ export default function FocusTimer({
     return () => clearInterval(interval);
   }, [running, startedAt, goalSeconds]);
 
+  // Tell the page (study squad presence) when focus starts or stops.
+  useEffect(() => {
+    onRunningChange?.(running && startedAt !== null ? { status: "focusing", planet, endsAt: startedAt + goalSeconds * 1000 } : { status: "here" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, startedAt]);
+
   const formatTime = (seconds) => {
     const safe = Math.max(0, seconds);
     const minutes = Math.floor(safe / 60);
@@ -201,6 +212,14 @@ export default function FocusTimer({
     const reward = awardConstellationStars(stars);
     setConstellationReward(reward);
 
+    // Every finished minute counts toward event goals and the study squad.
+    const minutes = Math.floor(finalElapsed / 60);
+    if (minutes >= 1) {
+      const entry = focusLogEntry(minutes, planet);
+      setFocusLog((log) => [...(Array.isArray(log) ? log : []), entry].slice(-500));
+      onSessionLogged?.(entry);
+    }
+
     setStatus("complete");
   };
 
@@ -262,9 +281,9 @@ export default function FocusTimer({
         {/* Scene switcher */}
         <div className="focus-scene-menu" role="group" aria-label="Background">
           {[
-            { id: "planet", icon: "planet", label: "Planet" },
-            { id: "north", icon: "compass", label: "North" },
-            { id: "constellation", icon: "constellation", label: "Constellation" },
+            { id: "planet", emoji: "🪐", label: "Planet" },
+            { id: "north", emoji: "🧭", label: "North" },
+            { id: "constellation", emoji: "✨", label: "Constellation" },
           ].map((scene) => (
             <button
               key={scene.id}
@@ -273,11 +292,13 @@ export default function FocusTimer({
               onClick={() => setBackgroundMode(scene.id)}
               aria-pressed={backgroundMode === scene.id}
             >
-              <span className="focus-scene-emoji"><Icon name={scene.icon} /></span>
+              <span className="focus-scene-emoji" aria-hidden="true">{scene.emoji}</span>
               <span className="focus-scene-label">{scene.label}</span>
             </button>
           ))}
         </div>
+
+        {children}
 
         <button className="focus-close" onClick={onClose} aria-label="Close focus timer" type="button">
           ×
@@ -310,7 +331,7 @@ export default function FocusTimer({
             </div>
 
             <div className="focus-timer-footer">
-              <span className="focus-star-count"><Icon name="north" /> {stars} {stars === 1 ? "star" : "stars"}</span>
+              <span className="focus-star-count">✦ {stars} {stars === 1 ? "star" : "stars"}</span>
               <span className="focus-goal-label">{goalReached ? "Goal reached" : `${initialMinutes} min goal`}</span>
             </div>
 
@@ -321,7 +342,7 @@ export default function FocusTimer({
                   You earned {savedStars} {savedStars === 1 ? "star" : "stars"}.
                 </p>
                 {constellationReward?.newlyUnlocked.map((item) => (
-                  <p key={item.id}><Icon name="north" /> {item.name} formed in your night sky.</p>
+                  <p key={item.id}>✦ {item.name} formed in your night sky.</p>
                 ))}
                 <div className="focus-actions">
                   <button className="focus-primary" onClick={resetTimer} type="button">
@@ -401,12 +422,16 @@ export default function FocusTimer({
               const rad = (angle * Math.PI) / 180;
               const lit = stars > index;
               return (
-                <path
+                <text
                   key={index}
+                  x={50 + Math.cos(rad) * ringRadius}
+                  y={50 + Math.sin(rad) * ringRadius}
                   className={`focus-ring-star${lit ? " lit" : ""}`}
-                  transform={`translate(${50 + Math.cos(rad) * ringRadius} ${50 + Math.sin(rad) * ringRadius}) scale(0.2) translate(-12 -12)`}
-                  d="M12 2.5 13.9 10.1 21.5 12 13.9 13.9 12 21.5 10.1 13.9 2.5 12 10.1 10.1Z"
-                />
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                >
+                  ✦
+                </text>
               );
             })}
           </svg>

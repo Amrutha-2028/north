@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import FocusTimer from "../components/FocusTimer";
 import ConstellationCollection from "../components/ConstellationCollection";
+import SquadPanel from "../components/SquadPanel";
+import Icon from "../components/Icon";
+import { logSquadSession, useSquad, useSquadPresence } from "../lib/squads";
 import WarpField from "../components/WarpField";
 import "./Compass.css";
-import Icon from "../components/Icon";
 
 /*
   Compass: pick a planet, then focus there.
@@ -245,8 +247,29 @@ function useTween(target, duration = 900) {
   return value;
 }
 
+/** During focus: how many squadmates are focusing right now. */
+function SquadChip({ squad, me }) {
+  const live = useSquadPresence(squad, me);
+  const others = live.filter((m) => m.id !== squad.memberId && m.status === "focusing").length;
+  return (
+    <span className="squad-chip" title={squad.name}>
+      <span className="squad-dot" aria-hidden="true" />
+      <Icon name="users" /> {others ? `${others} in ${squad.name} focusing` : squad.name}
+    </span>
+  );
+}
+
 export default function Compass() {
-  const [screen, setScreen] = useState("intro");
+  const [screen, setScreen] = useState(() => (typeof window !== "undefined" && window.location.hash === "#squad" ? "orbit" : "intro"));
+  const [presence, setPresence] = useState({ status: "here" });
+  const { squad } = useSquad();
+
+  // Links to /compass#squad land on the squad panel.
+  useEffect(() => {
+    if (screen !== "orbit" || window.location.hash !== "#squad") return undefined;
+    const timer = window.setTimeout(() => document.getElementById("squad")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    return () => window.clearTimeout(timer);
+  }, [screen]);
   const [selectedIndex, setSelectedIndex] = useState(2);
   const [rotation, setRotation] = useState(2);
   const [activePlanet, setActivePlanet] = useState(null);
@@ -472,7 +495,7 @@ export default function Compass() {
                   disabled={launching}
                 >
                   {launching ? "Entering orbit" : "Focus here"}
-                  <Icon name={launching ? "north" : "arrow-up-right"} />
+                  <span aria-hidden="true">{launching ? "✦" : "↗"}</span>
                 </button>
                 <div className="panel-arrows">
                   <button type="button" onClick={() => step(-1)} aria-label="Previous planet" disabled={launching}>
@@ -539,9 +562,11 @@ export default function Compass() {
           </div>
 
           <footer className="orbit-footer">
-            <span><Icon name="north" /> Choose a world. Settle in. Begin.</span>
+            <span>✦ Choose a world. Settle in. Begin.</span>
             <span className="orbit-keys">Use ← → to travel</span>
           </footer>
+
+          <SquadPanel me={presence} />
 
           <ConstellationCollection />
         </main>
@@ -562,7 +587,11 @@ export default function Compass() {
             constellationPoster="/posters/constellation.jpg"
             accent={activePlanet.accent}
             onClose={close}
-          />
+            onRunningChange={setPresence}
+            onSessionLogged={(entry) => squad && logSquadSession(squad, entry.minutes, activePlanet.name).catch(() => {})}
+          >
+            {squad && <SquadChip squad={squad} me={presence} />}
+          </FocusTimer>
         </main>
       )}
     </div>

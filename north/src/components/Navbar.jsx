@@ -3,9 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { navGroups } from "../lib/nav";
 import { openSearch } from "../lib/ai/searchEvents";
 import { KEYS, useProfile, usePersistentState } from "../lib/storage";
-import { computeStreak } from "../lib/journey";
+import { computeWeekly } from "../lib/journey";
 import "./Navbar.css";
-import Icon from "./Icon";
 
 const directLinks = [
   { to: "/scholarships", label: "Scholarships" },
@@ -18,7 +17,8 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profile] = useProfile();
   const [days] = usePersistentState(KEYS.days, []);
-  const { streak } = computeStreak(days);
+  const [journeyState] = usePersistentState(KEYS.journey, null);
+  const { weekStreak: streak } = computeWeekly(days, journeyState?.freezesUsed || []);
   const navRef = useRef(null);
 
   const isActive = (path) =>
@@ -62,7 +62,7 @@ function Navbar() {
     <header className="navbar" ref={navRef}>
       <div className="navbar-inner">
         <Link to="/" className="logo" aria-label="North home" onClick={closeAll}>
-          NORTH<Icon name="north" className="logo-star" />
+          NORTH<span className="logo-star" aria-hidden="true">✦</span>
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
@@ -127,12 +127,12 @@ function Navbar() {
             onClick={closeAll}
           >
             <span className="nav-avatar" aria-hidden="true">
-              {initial || <Icon name="north" />}
+              {initial || "✦"}
             </span>
             My North
             {streak > 0 && (
-              <span className="nav-streak" title={`${streak}-day streak`} aria-label={`${streak}-day streak`}>
-                <Icon name="flame" />{streak}
+              <span className="nav-streak" title={`${streak}-week streak`} aria-label={`${streak}-week streak`}>
+                🔥{streak}
               </span>
             )}
           </Link>
@@ -153,7 +153,7 @@ function Navbar() {
       {mobileOpen && (
         <div className="nav-sheet">
           <Link to="/me" className="nav-sheet-me" onClick={closeAll}>
-            <span className="nav-avatar" aria-hidden="true">{initial || <Icon name="north" />}</span>
+            <span className="nav-avatar" aria-hidden="true">{initial || "✦"}</span>
             <span>
               <strong>My North</strong>
               <small>Profile, GPA, resume and saved scholarships</small>

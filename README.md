@@ -15,7 +15,7 @@ High school planning advice is spread across counselor handouts, college website
 | Page | Route | What it does |
 | --- | --- | --- |
 | **Home** | `/` | Landing page with an overview of what North covers. |
-| **Compass** | `/compass` | A focus hub. Pick what you're working on (quick tasks, deep work, projects, creative work), run a Pomodoro-style **focus timer** with ambient space music and planet video backdrops, and earn stars that unlock **constellations**. |
+| **Compass** | `/compass` | A focus hub with **study squads**: start or join a squad with a 6-character code, see who is focusing right now, and work toward a shared weekly goal of focus minutes. Pick what you're working on (quick tasks, deep work, projects, creative work), run a Pomodoro-style **focus timer** with ambient space music and planet video backdrops, and earn stars that unlock **constellations**. |
 | **Courses** | `/courses` | Typical high school courses by subject, plus how to read a college's Common Data Set to see what it values. |
 | **Schedule** | `/schedule` | How to build a four-year plan around graduation requirements and career interests (CS, healthcare and more). Includes a downloadable **Excel schedule template**. |
 | **AP Classes** | `/ap-classes` | What each AP covers, when students usually take it, and example AP sequences. |
@@ -24,7 +24,7 @@ High school planning advice is spread across counselor handouts, college website
 | **Test Prep** | `/test-prep` | ACT and PSAT/SAT strategy by section: English, Math, Reading and Science. |
 | **Opportunities** | `/opportunities` | Extracurriculars, internships, research, cold emailing and summer programs, and how to find opportunities that aren't widely advertised. |
 | **Resume Maker** | `/resume-maker` | Build a student resume from your activities, skills and programs. Saves as you type and can fill itself from your profile. |
-| **My North** | `/me` | Your dashboard, led by **the journey**: a Duolingo-style path of quests in five units (Liftoff, Build your record, Find the money, Explore, Stay in orbit) that check themselves off from what you actually do on North. Daily streak, XP and ranks, a "today's quest", check-ins that re-open (resume every 30 days, scholarships every 14, goals weekly, grades each quarter) and a weekly calendar reminder. Also: profile, GPA by year, saved scholarships, resume, goals and focus stars, plus backup and restore. |
+| **My North** | `/me` | Your dashboard, led by **the journey**: a map of quests that check themselves off from what you do on North. Pick a **path** (STEM, health, business, arts, humanities or still exploring) and the map adds a unit for it. A **live seasonal event** follows the school year (Scholarship Season, Course Registration, AP & Test Sprint, Summer Build, Fresh Start). Quests pay out stars and **unlock real tools**: scholarship matches, an AI resume review, a deadline calendar and study squads. The **streak is weekly**: show up 3 days a week, and finishing a unit or event earns a freeze for a missed week. Also: profile, GPA, saved scholarships, resume, goals, backup and restore. |
 | **Scholarships** | `/scholarships` | 30 researched scholarships organized by amount, merit vs. need, location, seniors-only and citizenship requirements. Match them to your profile and track each one from saved to won. |
 | **Ask North** | `/ask` | An AI advisor that answers from North's own guides, with numbered sources that open the exact section. Can optionally use your profile, GPA, goals and activities. |
 | **Search** | `⌘K` / `Ctrl+K` / `/` | Hybrid search across every guide: instant keyword results, plus meaning-based results from an embedding model running on your device. |
@@ -35,6 +35,15 @@ High school planning advice is spread across counselor handouts, college website
   <img src="docs/compass.webp" alt="Compass focus hub" width="49%" />
   <img src="docs/gpa.webp" alt="GPA calculator" width="49%" />
 </p>
+
+## Study squads setup
+
+Squads use the same Supabase project as the feedback form (`VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`).
+
+1. Apply the migration in `north/supabase/migrations/20261221000000_study_squads.sql`: paste it into the Supabase dashboard's **SQL Editor** and run it, or run `supabase db push` with the Supabase CLI.
+2. Make sure **Realtime** is on for the project (it is by default). "Who's focusing" uses Realtime presence channels named `squad-<code>`; nothing about presence is stored.
+
+The tables have row level security with no policies, so the browser can't read or write them directly. All access goes through three functions (`create_squad`, `get_squad`, `log_squad_session`) that each touch one squad, identified by its code. Members appear by a display name they choose; there are no accounts.
 
 ## Install it as an app
 

@@ -51,7 +51,7 @@
 
 .result-card,
 .result-actions {
-  background: rgba(20, 20, 22, 0.94);
+  background: rgba(18, 38, 58, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }

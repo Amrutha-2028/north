@@ -136,7 +136,7 @@ test("home pillars lead to the matching guides", async ({ page }) => {
 
   for (const [path, heading] of pillars) {
     await page.goto("/");
-    await page.locator(`.ln-index a[href="${path}"]`).click();
+    await page.locator(`a.feature-card[href="${path}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
   }

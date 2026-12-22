@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useJourney } from "../lib/journey";
+import { SEASON_XP, useJourney, weekToFreeze } from "../lib/journey";
 import "./JourneyPath.css";
 import Icon from "./Icon";
 
-const COLORS = ["#f5c76a", "#ededed", "#8b8b92", "#f5c76a", "#5f5f66"];
+const COLORS = ["#63aef5", "#f3d89b", "#6ee7a8", "#b69cf2", "#f29b9b", "#8fc7f2"];
 
 function Confetti() {
   const pieces = useMemo(
@@ -34,21 +34,24 @@ function Confetti() {
 
 /**
  * Celebrates a quest the moment it's finished, on whatever page the student
- * is on: a toast with the XP earned, plus confetti. Each completion (and each
+ * is on: a toast with the stars earned and anything it unlocked, plus confetti. Each completion (and each
  * refresh of a check-in) is celebrated once.
  */
 function JourneyCelebrations() {
   const j = useJourney();
   const [toast, setToast] = useState(null);
 
-  const fresh = useMemo(
-    () =>
-      j.units
-        .flatMap((u) => u.quests)
-        .filter((q) => q.celebrationKey && !j.journey.celebrated[q.celebrationKey]),
-    [j.units, j.journey.celebrated]
-  );
-  const freshKey = fresh.map((q) => q.celebrationKey).join("|");
+  // Everything that can be celebrated: quests, event quests, the event itself, unlocks.
+  const fresh = useMemo(() => {
+    const items = [
+      ...j.units.flatMap((u) => u.quests).map((q) => ({ kind: "quest", key: q.celebrationKey, icon: q.icon, title: q.title, xp: q.xp })),
+      ...(j.event ? j.event.quests.map((q) => ({ kind: "quest", key: q.celebrationKey, icon: q.icon, title: q.title, xp: 0 })) : []),
+      ...(j.event?.celebrationKey ? [{ kind: "event", key: j.event.celebrationKey, icon: "flag", title: `${j.event.name} complete`, xp: SEASON_XP }] : []),
+      ...j.unlocks.map((u) => ({ kind: "unlock", key: u.celebrationKey, icon: u.icon, title: u.title, xp: 0 })),
+    ];
+    return items.filter((item) => item.key && !j.journey.celebrated[item.key]);
+  }, [j.units, j.event, j.unlocks, j.journey.celebrated]);
+  const freshKey = fresh.map((q) => q.key).join("|");
   const [handledKey, setHandledKey] = useState("");
 
   // New completions → show the toast (state adjusted during render, React's
@@ -56,26 +59,36 @@ function JourneyCelebrations() {
   if (freshKey && freshKey !== handledKey) {
     const firstVisit = !Object.keys(j.journey.celebrated).length;
     const xp = fresh.reduce((sum, q) => sum + q.xp, 0);
+    const quests = fresh.filter((f) => f.kind === "quest");
+    const unlocks = fresh.filter((f) => f.kind === "unlock");
+    const event = fresh.find((f) => f.kind === "event");
+    const unlockLine = unlocks.length ? `Unlocked: ${unlocks.map((u) => u.title).join(", ")}` : "";
     setHandledKey(freshKey);
-    setToast(
-      fresh.length === 1
-        ? { icon: fresh[0].icon, title: "Quest complete!", text: fresh[0].title, xp }
-        : {
-            icon: "trophy",
-            title: firstVisit ? "Your journey is ready" : `${fresh.length} quests complete!`,
-            text: firstVisit
-              ? `You've already finished ${fresh.length} quests on North.`
-              : fresh.map((q) => q.title).join(", "),
-            xp,
-          }
-    );
+    if (firstVisit && fresh.length > 2) {
+      setToast({ icon: "trophy", title: "Your journey is ready", text: `You've already finished ${quests.length} quests on North.`, xp });
+    } else if (event) {
+      setToast({ icon: "flag", title: event.title, text: "You earned a streak freeze too.", xp });
+    } else if (quests.length === 1) {
+      setToast({ icon: quests[0].icon, title: "Quest complete!", text: unlockLine || quests[0].title, xp });
+    } else if (quests.length > 1) {
+      setToast({ icon: "trophy", title: `${quests.length} quests complete!`, text: unlockLine || quests.map((q) => q.title).join(", "), xp });
+    } else if (unlocks.length) {
+      setToast({ icon: unlocks[0].icon, title: unlockLine, text: unlocks[0].title, xp: 0 });
+    }
   }
 
   // …and remember them, so each completion is celebrated (and its XP counted) once.
   useEffect(() => {
-    if (fresh.length) j.markCelebrated(fresh.map((q) => q.celebrationKey));
+    if (fresh.length) j.markCelebrated(fresh.map((q) => q.key));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [freshKey]);
+
+  // A missed week is covered by a freeze if one is banked, so the streak survives.
+  const freezeWeek = weekToFreeze(j);
+  useEffect(() => {
+    if (freezeWeek) j.useFreeze(freezeWeek);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [freezeWeek]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -93,7 +106,7 @@ function JourneyCelebrations() {
         <span>
           <strong>
             {toast.title}
-            <span className="jp-toast-xp">+{toast.xp} XP</span>
+            {toast.xp > 0 && <span className="jp-toast-xp">+{toast.xp} ★</span>}
           </strong>
           <small>
             {toast.text} · <Link to="/me#journey">See your path</Link>

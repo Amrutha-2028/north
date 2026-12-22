@@ -5,7 +5,6 @@ import { tokenize } from "../lib/ai/text";
 import { OPEN_SEARCH_EVENT } from "../lib/ai/searchEvents";
 import ModelStatus from "./ModelStatus";
 import "./CommandPalette.css";
-import Icon from "./Icon";
 
 
 /** Bold the words whose stems match the query's stems. */
@@ -187,7 +186,7 @@ function CommandPalette() {
                 onMouseEnter={() => setActive(i)}
                 onClick={() => choose(item)}
               >
-                <span className="cmdk-where"><Icon name="sparkles" /> Ask North</span>
+                <span className="cmdk-where">Ask North ✦</span>
                 <span className="cmdk-snippet">“{query.trim()}”, answered from North's guides</span>
               </li>
             )

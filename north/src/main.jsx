@@ -4,7 +4,6 @@ import "./index.css";
 import App from "./App.jsx";
 import "./lib/install";
 import "./search-focus.css";
-import "./design.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

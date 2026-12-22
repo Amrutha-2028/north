@@ -795,7 +795,7 @@
   padding: 0 14px 0 6px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(20, 20, 22, 0.88);
+  background: rgba(18, 38, 58, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--text-2);

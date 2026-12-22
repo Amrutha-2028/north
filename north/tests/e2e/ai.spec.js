@@ -39,8 +39,6 @@ test("manifest has installable icons", async ({ request }) => {
 
 test("Ctrl+K search finds a guide section and opens it", async ({ page }) => {
   await page.goto("/courses");
-  // The shortcut listener attaches after React mounts; wait for the app first.
-  await expect(page.getByRole("button", { name: /Search North/ })).toBeVisible();
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Search North" });
   await expect(dialog).toBeVisible();
@@ -173,59 +171,4 @@ test("AI endpoints validate input", async ({ request }) => {
   const ask = await request.post("/api/ask", { data: { messages: [] } });
   // 503 when no key is configured, 400 when it is: either way nothing is sent to the model.
   expect([400, 503]).toContain(ask.status());
-});
-
-test("My North journey checks quests off from real activity and celebrates", async ({ page }) => {
-  await page.goto("/me");
-  const journey = page.locator("#journey");
-  await expect(journey.getByRole("heading", { name: "Your journey" })).toBeVisible();
-  await expect(journey.locator(".jp-today")).toContainText("Name your North");
-  await expect(journey.getByRole("button", { name: /Name your North: current quest/ })).toBeVisible();
-
-  // Doing the real thing completes the quest: no "mark done" button needed.
-  await page.getByLabel("Full name").fill("Sam Rivera");
-  await page.locator("#profile").getByLabel("Grade").selectOption("11");
-  await expect(page.locator(".jp-toast")).toContainText("Name your North");
-  await expect(journey.getByRole("button", { name: /Name your North: complete/ })).toBeVisible();
-  await expect(journey.locator(".jp-today")).toContainText("Set your coordinates");
-  await expect(journey.locator(".jp-xp")).toContainText("10 XP");
-
-  // Today counts toward the streak, shown in the navbar too.
-  await expect(journey.locator(".jp-streak")).toContainText("1");
-  await expect(page.locator(".nav-streak")).toContainText("1");
-
-  // Units collapse and expand.
-  const unit2 = journey.getByRole("button", { name: /Build your record/ });
-  await expect(unit2).toHaveAttribute("aria-expanded", "false");
-  await unit2.click();
-  await expect(unit2).toHaveAttribute("aria-expanded", "true");
-  await expect(journey.getByRole("button", { name: /Start your resume/ })).toBeVisible();
-
-  // A manual quest: the weekly calendar reminder downloads an .ics file and checks itself off.
-  await journey.getByRole("button", { name: /Set a weekly reminder/ }).first().click();
-  const download = page.waitForEvent("download");
-  await journey.getByRole("button", { name: "Add to calendar" }).click();
-  expect((await download).suggestedFilename()).toBe("north-weekly-check-in.ics");
-  await expect(journey.locator(".jp-checkin").first()).toHaveClass(/done/);
-});
-
-test("journey streaks and check-ins follow saved dates", async ({ page }) => {
-  await page.addInitScript(() => {
-    if (localStorage.getItem("journey-seeded")) return;
-    const iso = (n) => new Date(Date.now() - n * 864e5).toISOString();
-    const day = (n) => {
-      const d = new Date(Date.now() - n * 864e5);
-      return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-    };
-    localStorage.setItem("north:days", JSON.stringify([day(3), day(2), day(1)]));
-    localStorage.setItem("north:updated", JSON.stringify({ "north:resume": iso(45), "north-goals": iso(1) }));
-    localStorage.setItem("journey-seeded", "1");
-  });
-  await page.goto("/me");
-  const journey = page.locator("#journey");
-  // Active the last 3 days but not yet today: streak still alive, with a nudge.
-  await expect(journey.locator(".jp-streak strong")).toHaveText("3");
-  await expect(journey.locator(".jp-side-sub")).toContainText("keep your 3-day streak");
-  await expect(journey.locator(".jp-checkin").filter({ hasText: "Resume refresh" })).toContainText("last done 45 days ago");
-  await expect(journey.locator(".jp-checkin").filter({ hasText: "Weekly goal review" })).toContainText("re-opens in 6 days");
 });

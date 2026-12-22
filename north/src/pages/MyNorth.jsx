@@ -163,6 +163,8 @@ function MyNorth() {
             </button>
           </div>
         </header>
+        <div className="page-strip">
+        </div>
 
         <JourneyPath />
 

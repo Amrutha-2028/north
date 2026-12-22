@@ -4,49 +4,48 @@
    ========================================================================== */
 
 :root {
-  /* Surfaces: dark neutral, ~90% of every page */
-  --bg: #0b0b0c;
-  --bg-raised: #101012;
-  --surface: #141416;
-  --surface-2: #1a1a1d;
-  --surface-3: #242428;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.18);
+  /* Surfaces: North's original deep navy */
+  --bg: #0b1626;
+  --bg-raised: #0f1f32;
+  --surface: #12263a;
+  --surface-2: #172f48;
+  --surface-3: #1f3b58;
+  --line: rgba(150, 190, 230, 0.12);
+  --line-strong: rgba(150, 190, 230, 0.22);
 
-  /* Text: high contrast, ~8% */
-  --text: #ededed;
-  --text-2: #b8b8bd;
-  --muted: #8b8b92;
-  --faint: #5f5f66;
+  /* Text */
+  --text: #f5f7fa;
+  --text-2: #c5d0dc;
+  --muted: #8fa0b2;
+  --faint: #637890;
 
-  /* "Accent" in older stylesheets now means the neutral, high-contrast UI
-     color (primary buttons, focus, active states), not a hue. */
-  --accent: #ededed;
-  --accent-strong: #ededed;
-  --accent-hover: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.06);
-  --accent-line: rgba(255, 255, 255, 0.24);
-  --accent-text: #d4d4d8;
-  --on-accent: #0b0b0c;
+  /* Blue: North's main accent */
+  --accent: #63aef5;
+  --accent-strong: #347fc4;
+  --accent-hover: #4593da;
+  --accent-soft: rgba(99, 174, 245, 0.12);
+  --accent-line: rgba(99, 174, 245, 0.38);
+  --accent-text: #8fc7f2;
+  --on-accent: #ffffff;
 
-  /* The one sharp accent, ~2%: North-star gold */
-  --gold: #f5c76a;
-  --gold-strong: #ffd27a;
-  --gold-soft: rgba(245, 199, 106, 0.1);
-  --gold-line: rgba(245, 199, 106, 0.45);
-  --on-gold: #0b0b0c;
+  /* Yellow: the North star */
+  --gold: #f3d89b;
+  --gold-strong: #f5c76a;
+  --gold-soft: rgba(243, 216, 155, 0.12);
+  --gold-line: rgba(243, 216, 155, 0.38);
+  --on-gold: #0b1626;
 
-  /* Status: muted, used only to say something (saved, due, error) */
-  --green: #8fd3ab;
-  --green-soft: rgba(143, 211, 171, 0.1);
+  /* Status */
+  --green: #6ee7a8;
+  --green-soft: rgba(110, 231, 168, 0.12);
   --yellow: #f5c76a;
-  --yellow-soft: rgba(245, 199, 106, 0.1);
-  --blue: #c8c8cd;
-  --blue-soft: rgba(255, 255, 255, 0.06);
-  --red: #e8968f;
-  --red-soft: rgba(232, 150, 143, 0.1);
-  --violet: #c8c8cd;
-  --violet-soft: rgba(255, 255, 255, 0.06);
+  --yellow-soft: rgba(245, 199, 106, 0.14);
+  --blue: #8fc7f2;
+  --blue-soft: rgba(143, 199, 242, 0.12);
+  --red: #f29b9b;
+  --red-soft: rgba(242, 155, 155, 0.12);
+  --violet: #b69cf2;
+  --violet-soft: rgba(182, 156, 242, 0.12);
 
   /* Type */
   --font: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -54,19 +53,19 @@
   --display: "Clash Display", "Geist", ui-sans-serif, system-ui, sans-serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
-  /* Radii: small and quiet */
-  --r-xs: 3px;
-  --r-sm: 5px;
-  --r: 7px;
-  --r-lg: 9px;
-  --r-xl: 12px;
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
 
   /* Layout */
   --max: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
   --nav-h: 56px;
 
-  --shadow: none;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
@@ -89,7 +88,12 @@ body {
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.55;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(35, 91, 150, 0.28), transparent 32%),
+    radial-gradient(circle at 15% 45%, rgba(25, 70, 125, 0.16), transparent 30%),
+    radial-gradient(circle at 85% 70%, rgba(35, 80, 140, 0.12), transparent 30%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -164,7 +168,7 @@ body::before {
   pointer-events: none;
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.303) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(130, 190, 255, 0.55) 1px, transparent 1.5px),
     radial-gradient(circle, rgba(243, 216, 155, 0.45) 0.8px, transparent 1.2px);
   background-size: 170px 170px, 240px 240px, 310px 310px;
   background-position: 20px 30px, 100px 150px, 50px 80px;
@@ -242,7 +246,7 @@ body::before {
 }
 
 .bg-path {
-  stroke: #ededed;
+  stroke: #63aef5;
   stroke-linecap: round;
   stroke-dasharray: 0.28 0.72;
   stroke-dashoffset: 1;
@@ -300,7 +304,7 @@ body::before {
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.088), transparent 60%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(99, 174, 245, 0.16), transparent 60%);
   opacity: 0;
   transition: opacity 0.25s var(--ease);
   pointer-events: none;
@@ -419,7 +423,7 @@ h2 em,
 /* Muted second half of a headline: "Your plan <span>shouldn't be.</span>" */
 h1 span,
 h2 span {
-  color: var(--muted);
+  color: #7f9cba;
 }
 
 /* --------------------------------------------------------------------------
@@ -491,7 +495,7 @@ h2 span {
 .btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  box-shadow: 0 8px 24px -8px rgba(255, 255, 255, 0.33);
+  box-shadow: 0 8px 24px -8px rgba(52, 127, 196, 0.6);
 }
 
 .btn-accent {
@@ -909,7 +913,7 @@ body {
 .emblem-ring {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.193);
+  border: 1px solid rgba(143, 199, 242, 0.35);
   border-radius: 50%;
   transform-style: preserve-3d;
 }
@@ -927,7 +931,7 @@ body {
 .ring-z {
   inset: 30px;
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.138);
+  border-color: rgba(143, 199, 242, 0.25);
   animation: gyroZ 20s linear infinite;
 }
 
@@ -972,7 +976,7 @@ body {
   font-weight: 600;
   line-height: 1;
   color: var(--gold);
-  text-shadow: 0 0 28px rgba(243, 216, 155, 0.55), 0 0 60px rgba(255, 255, 255, 0.193);
+  text-shadow: 0 0 28px rgba(243, 216, 155, 0.55), 0 0 60px rgba(99, 174, 245, 0.35);
   animation: glyphPulse 4s ease-in-out infinite;
 }
 
@@ -1010,7 +1014,7 @@ body {
   padding: 12px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(20, 20, 22, 0.45), rgba(11, 11, 12, 0.15));
+  background: linear-gradient(180deg, rgba(18, 38, 58, 0.45), rgba(11, 22, 38, 0.15));
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
@@ -1051,4 +1055,17 @@ body {
 .goals-page,
 .rm-page {
   overflow-x: clip;
+}
+
+/* Line icons (Icon component): 1em, stroke follows the text color */
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  vertical-align: -0.125em;
 }

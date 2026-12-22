@@ -121,9 +121,11 @@ function APClasses() {
       <Navbar />
 
       <PageHeader
-        number="AP classes"
+        glyph="◇"
+        marquee={["ENGLISH", "MATHEMATICS", "SCIENCE", "ARTS", "HISTORY & SOCIAL SCIENCES", "LANGUAGES", "CAREER FOCUSED"]}
+        number="AP PREPARATION"
         title="AP Classes Guide"
-        subtitle="What each AP covers, when students usually take it, and how to stack them without overloading a year."
+        subtitle="Explore advanced courses. Prepare with purpose."
       />
 
       <main className="guide-page">

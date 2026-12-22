@@ -77,7 +77,7 @@ async function startPreview() {
 
 /** Runs in the page: returns [{ heading, level, text }] in reading order. */
 function extractSections() {
-  const SKIP = "nav, header.navbar, footer, script, style, svg, button, select, option, input, textarea, label, .install-bar, .cmdk, .north-signal, .sch-card, [aria-hidden='true'], .rm-paper, .hiw-live, .section-label, .pillar-number, .journey, .ln-quests, .ln-example";
+  const SKIP = "nav, header.navbar, footer, script, style, svg, button, select, option, input, textarea, label, .install-bar, .cmdk, .north-signal, .sch-card, [aria-hidden='true'], .rm-paper, .hiw-live, .section-label, .pillar-number";
   // Accordion toggles ("Internships & research  +") act as section titles.
   const TOGGLE = "button[aria-expanded]:not(header.navbar *)";
   const BLOCK = "p, li, td, th, dt, dd, blockquote, summary, figcaption, h1, h2, h3, h4, h5, h6, div, section, article, a";

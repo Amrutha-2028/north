@@ -17,13 +17,14 @@ import MyNorth from "./pages/MyNorth";
 import HowItWorks from "./pages/HowItWorks";
 import AskNorth from "./pages/AskNorth";
 import InstallBar from "./components/InstallBar";
+import CursorField from "./components/CursorField";
+import MotionLayer from "./components/MotionLayer";
 import CommandPalette from "./components/CommandPalette";
 import HeadingFocus from "./components/HeadingFocus";
 import JourneyCelebrations from "./components/JourneyCelebrations";
 import { useTrackVisit } from "./lib/journey";
 
 import "./App.css";
-import Icon from "./components/Icon";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -46,7 +47,7 @@ function SignalButton() {
 
   return (
     <Link to="/submit-info" className="north-signal" aria-label="Send a signal: share feedback">
-      <span className="north-signal-icon"><Icon name="message" /></span>
+      <span className="north-signal-icon" aria-hidden="true">✦</span>
       <span className="north-signal-text">send a signal →</span>
     </Link>
   );
@@ -67,6 +68,8 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <InstallBar />
+      <MotionLayer />
+      <CursorField />
       <CommandPalette />
       <HeadingFocus />
       <VisitTracker />
